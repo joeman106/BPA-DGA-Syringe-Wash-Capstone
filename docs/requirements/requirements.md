@@ -2,6 +2,11 @@
 
 This document contains the broad core requirements for the BPA-DGA Syringe Wash Capstone Project.
 
+Ideally, each PR/branch should reference at least one of these core requirements in some way, and
+each of these core requirements (with the exception of REQ-001 as every PR will realistically relate
+to it) should have it's own main branch, where PRs relating to the requirement should be a subbranch
+of the related core requirement. For example, if a PR is made that resolves a bug with the GUI, the 
+PR should reference REQ-002 and the PR branch should be a subbranch of the GUI REQ-002 branch.
 ---
 
 ### REQ-001 Automate Steps of Existing DGA Syringe Wash Protocol
