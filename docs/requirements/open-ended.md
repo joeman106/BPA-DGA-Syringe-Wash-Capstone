@@ -38,3 +38,21 @@ web-based and shared with all members through a permanent discord link, and the 
 maintained in the project repository.
 
 ---
+
+### OPEN-003 Centralized Requirement Tracking
+
+**Description:**
+
+This project has several core spec requirements outlined by BPA, as well as other open-ended requirements/
+implementation ideas by the students to fulfill the core spec requirements. Requirements will be tracked
+and assigned labels with seperate ID types distinguishing between core project requirements and open-ended
+project requirements.
+
+All PRs made should reference the open-ended or core project requirements that they serve to fix, and open 
+ended requirements should be modified/removed/added as they come up. Core project requirements should not
+be removed but new core requirements can be added as needed if new interpretations/discussions with BPA
+employees cause them to surface. The PRs should follow a template that contains a summary of the PR, the 
+id(s) of the requirement they relate to, and any additional design notes regarding dependencies, testing,
+known issues, etc.
+
+---
