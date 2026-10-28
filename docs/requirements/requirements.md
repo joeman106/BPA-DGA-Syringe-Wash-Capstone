@@ -2,11 +2,6 @@
 
 This document contains the broad core requirements for the BPA-DGA Syringe Wash Capstone Project.
 
-Ideally, each PR/branch should reference at least one of these core requirements in some way, and
-each of these core requirements (with the exception of REQ-001 as every PR will realistically relate
-to it) should have it's own main branch, where PRs relating to the requirement should be a subbranch
-of the related core requirement. For example, if a PR is made that resolves a bug with the GUI, the 
-PR should reference REQ-002 and the PR branch should be a subbranch of the GUI REQ-002 branch.
 ---
 
 ### REQ-001 Automate Steps of Existing DGA Syringe Wash Protocol
@@ -55,10 +50,23 @@ solvent based off of solvent discoloration, wash cycles, time since the last sol
 of all of these. These prompts will have the ability of being delayed temporarily as they come up, but they should
 persist and only be explicitly clearable by system users when the proper maintenance has been performed.
 
-### REQ-003
+### REQ-003 Redundant Safety Systems and Maintenance Prompts
 
 **Description:**
 
-Enter the requirement description here.
+The wash system uses a flammable, volatile solvent called ISOPREP for washes. This requires strict adherance to
+safety protocols and regular maintenance of any automated wash system to ensure proper safety conditions for 
+employees are met.
+
+This goal will mainly be met with mechanical safety fallbacks, such as default-closed valves being used for
+solvent pumping that will close automatically in the event of a power outage, and metallic pumps resistant
+to solvent corrosion that will not build up any static electricity. Secondary safety implementations will
+be addressed with regular, prompted maintenance of machine components. These will be based off of multiple
+data points and prompted as needed, for example solvent replacement will be prompted when either the solvent
+reaches a certain level of discoloration as measured by an optical sensor, or when a certain amount of time/
+wash cycles have passed.
+
+The information regarding system usage should be readily available as well through the GUI so employees can
+easily see how much usage a component has seen since the last replacement. 
 
 ---
