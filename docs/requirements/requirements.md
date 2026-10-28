@@ -70,3 +70,17 @@ The information regarding system usage should be readily available as well throu
 easily see how much usage a component has seen since the last replacement. 
 
 ---
+
+### REQ-004 Software Design Documentation
+
+**Description:**
+
+All software created for this project is required to be well-documented through both comments and full
+design documents for files when needed. Documentation should explain the purpose of each software file
+comprehensively, including important variables and their values, function purposes where applicable, or
+dependency explanations when needed.
+
+This project may be picked up by future students, so well-documented code allows new students to pick up
+quickly where the project is left off.
+
+---
