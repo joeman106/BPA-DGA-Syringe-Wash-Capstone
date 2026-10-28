@@ -1,26 +1,43 @@
 import { useState } from 'react'
+import { PieChart, Pie, Tooltip, Legend } from 'recharts'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(0);
+
+  //Example budget data for initial pi chart design
+  //TODO: Replace value with function(s) accepting user input
+  const budgetData =[
+    {name: "Purchased", value: 650, fill: "#22c55e"},
+    {name: "Planned", value: 950, fill: "#f59e0b"},
+    {name: "Remaining", value: 400, fill: "#64748b"}
+  ];
 
   return (
     <>
       <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
         <div>
           <h1>Get started</h1>
           <p>
             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
           </p>
         </div>
+        <PieChart width={400} height={300}>
+            <Pie
+                data={budgetData}
+                dataKey="value"
+                nameKey="name"
+                cx="50%"
+                cy="50%"
+                outerRadius={100}
+                label
+            />
+            <Tooltip />
+            <Legend />
+        </PieChart>
         <button
           type="button"
           className="counter"
