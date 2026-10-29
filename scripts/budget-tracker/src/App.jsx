@@ -50,7 +50,10 @@ function App() {
         <div>
           <h1>DGA Syringe Wash Budget Tracker</h1>
           <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+            High-level budget overview here
+          </p>
+          <p>
+            Remaining budget: <code>Here</code>
           </p>
         </div>
 
@@ -70,7 +73,7 @@ function App() {
           className="counter"
           onClick={() => setCount((count) => count + 1)}
         >
-          Count is {count}
+          Input here
         </button>
       </section>
 
@@ -81,19 +84,19 @@ function App() {
           <svg className="icon" role="presentation" aria-hidden="true">
             <use href="/icons.svg#documentation-icon"></use>
           </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
+          <h2>Info here</h2>
+          <p>View Manifest/export, component docs</p>
           <ul>
             <li>
               <a href="https://vite.dev/" target="_blank">
                 <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
+                Manifest
               </a>
             </li>
             <li>
               <a href="https://react.dev/" target="_blank">
                 <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
+                Docs
               </a>
             </li>
           </ul>
@@ -102,8 +105,8 @@ function App() {
           <svg className="icon" role="presentation" aria-hidden="true">
             <use href="/icons.svg#social-icon"></use>
           </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
+          <h2>Social links here</h2>
+          <p>Github/discord/canvas?</p>
           <ul>
             <li>
               <a href="https://github.com/vitejs/vite" target="_blank">
@@ -138,19 +141,7 @@ function App() {
                 >
                   <use href="/icons.svg#x-icon"></use>
                 </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
+                Canvas?
               </a>
             </li>
           </ul>

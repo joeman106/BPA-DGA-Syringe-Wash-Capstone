@@ -1,5 +1,6 @@
 import '../styling/BudgetProgress.css'
 
+//TODO: add legend explaining bar chart categories
 function BudgetProgress({
     budgetTotal,
     budgetPurchased,
