@@ -1,6 +1,6 @@
 .budget-progress {
   display: flex;
-  width: 100%;
+  width: 50%;
   height: 30px;
   overflow: hidden;
   border-radius: 8px;
