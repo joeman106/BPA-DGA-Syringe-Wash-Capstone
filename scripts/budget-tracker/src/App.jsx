@@ -1,11 +1,17 @@
 import { useState } from 'react'
 import BudgetChart from './components/BudgetChart'
+import BudgetProgress from './components/BudgetProgress'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
   const [count, setCount] = useState(0);
+
+  const budgetTotal = 2200;
+  const budgetPurchased = 850;
+  const budgetPlanned = 950;
+  const budgetRemaining = 400;
 
   //Example budget data for initial pi chart design
   //TODO: Replace value with function(s) accepting user input
@@ -47,6 +53,12 @@ function App() {
             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
           </p>
         </div>
+
+        <BudgetProgress
+          budgetTotal={budgetTotal}
+          budgetPurchased={budgetPurchased}
+          budgetPlanned={budgetPlanned}
+          />
 
         <BudgetChart
           budgetData={budgetData}
