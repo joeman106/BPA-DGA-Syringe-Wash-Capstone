@@ -1,3 +1,5 @@
+import '../styling/BudgetProgress.css'
+
 function BudgetProgress({
     budgetTotal,
     budgetPurchased,
