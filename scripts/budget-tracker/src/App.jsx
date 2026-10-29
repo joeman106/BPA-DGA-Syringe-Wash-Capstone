@@ -1,6 +1,5 @@
 import { useState } from 'react'
-import { PieChart, Pie, Tooltip, Legend } from 'recharts'
-import heroImg from './assets/hero.png'
+import BudgetChart from './components/BudgetChart'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
@@ -37,17 +36,7 @@ function App() {
     {name: "Machining", value: 100, fill: "#DB2777"},
     {name: "Misc", value: 25, fill: "#dcdf33"}
   ];
-
-  //State variable for initial pi chart slices. When the main pi chart
-  //slices are clicked, the idea is to display a new pi chart with the
-  //category purchase data.
-
-  //Pie chart data is decided based off of the selected slice
-  const [selectedStatus, setSelectedStatus] = useState(null);
-  const displayedData = 
-    selectedStatus === "Purchased" ? componentDataPurchased :
-    selectedStatus === "Planned" ? componentDataPlanned :
-    budgetData;
+  
 
   return (
     <>
@@ -59,27 +48,10 @@ function App() {
           </p>
         </div>
 
-        <PieChart width={400} height={300}>
-            <Pie
-                data={displayedData}
-                dataKey="value"
-                nameKey="name"
-                cx="50%"
-                cy="50%"
-                outerRadius={100}
-                label
-                onClick={(data) => {
-                if(selectedStatus === null) {
-                    const category = data.payload.name;
-
-                    if(category === "Purchased" || category === "Planned") {
-                        setSelectedStatus(category);
-                    }
-                }
-            }}
-            />
-            <Tooltip />
-        </PieChart>
+        <BudgetChart
+          budgetData={budgetData}
+          catPurchased={componentDataPurchased}
+          catPlanned={componentDataPlanned}/>
 
         <button
           type="button"
