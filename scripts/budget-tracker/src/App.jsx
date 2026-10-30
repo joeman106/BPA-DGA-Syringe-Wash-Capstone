@@ -1,0 +1,157 @@
+import { useState } from 'react'
+import BudgetChart from './components/BudgetChart'
+import BudgetProgress from './components/BudgetProgress'
+import reactLogo from './assets/react.svg'
+import viteLogo from './assets/vite.svg'
+import './App.css'
+
+function App() {
+  const [count, setCount] = useState(0);
+
+  const budgetTotal = 2200;
+  const budgetPurchased = 850;
+  const budgetPlanned = 950;
+  const budgetRemaining = 400;
+
+  //Example budget data for initial pi chart design
+  //TODO: Replace value with function(s) accepting user input
+  const budgetData =[
+    {name: "Purchased", value: 850, fill: "#22c55e"},
+    {name: "Planned", value: 950, fill: "#f59e0b"},
+    {name: "Remaining", value: 400, fill: "#64748b"}
+  ];
+
+  //Individual component category data for actual purchases
+  const componentDataPurchased = [
+    {name: "Sensors", value: 25, fill: "#22c55e"},
+    {name: "Wiring Components", value: 50, fill: "#f59e0b"},
+    {name: "Controllers", value: 100, fill:"#7C3AED"},
+    {name: "PCBs", value: 75, fill:"#64748b"},
+    {name: "Pumps/Valves", value: 300, fill: "#2563EB"},
+    {name: "Machining", value: 100, fill: "#DB2777"},
+    {name: "Misc", value: 200, fill: "#dcdf33"}
+  ];
+
+  //Component category data for planned purchases
+  const componentDataPlanned = [
+    {name: "Sensors", value: 25, fill: "#22c55e"},
+    {name: "Wiring Components", value: 50, fill: "#f59e0b"},
+    {name: "Controllers", value: 25, fill:"#7C3AED"},
+    {name: "PCBs", value: 75, fill:"#64748b"},
+    {name: "Pumps/Valves", value: 100, fill: "#2563EB"},
+    {name: "Machining", value: 100, fill: "#DB2777"},
+    {name: "Misc", value: 25, fill: "#dcdf33"}
+  ];
+  
+
+  return (
+    <>
+      <section id="center">
+        <div>
+          <h1>DGA Syringe Wash Budget Tracker</h1>
+          <p>
+            High-level budget overview here
+          </p>
+          <p>
+            Remaining budget: <code>Here</code>
+          </p>
+        </div>
+
+        <BudgetProgress
+          budgetTotal={budgetTotal}
+          budgetPurchased={budgetPurchased}
+          budgetPlanned={budgetPlanned}
+          />
+
+        <BudgetChart
+          budgetData={budgetData}
+          catPurchased={componentDataPurchased}
+          catPlanned={componentDataPlanned}/>
+
+        <button
+          type="button"
+          className="counter"
+          onClick={() => setCount((count) => count + 1)}
+        >
+          Input here
+        </button>
+      </section>
+
+      <div className="ticks"></div>
+
+      <section id="next-steps">
+        <div id="docs">
+          <svg className="icon" role="presentation" aria-hidden="true">
+            <use href="/icons.svg#documentation-icon"></use>
+          </svg>
+          <h2>Info here</h2>
+          <p>View Manifest/export, component docs</p>
+          <ul>
+            <li>
+              <a href="https://vite.dev/" target="_blank">
+                <img className="logo" src={viteLogo} alt="" />
+                Manifest
+              </a>
+            </li>
+            <li>
+              <a href="https://react.dev/" target="_blank">
+                <img className="button-icon" src={reactLogo} alt="" />
+                Docs
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div id="social">
+          <svg className="icon" role="presentation" aria-hidden="true">
+            <use href="/icons.svg#social-icon"></use>
+          </svg>
+          <h2>Social links here</h2>
+          <p>Github/discord/canvas?</p>
+          <ul>
+            <li>
+              <a href="https://github.com/vitejs/vite" target="_blank">
+                <svg
+                  className="button-icon"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <use href="/icons.svg#github-icon"></use>
+                </svg>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a href="https://chat.vite.dev/" target="_blank">
+                <svg
+                  className="button-icon"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <use href="/icons.svg#discord-icon"></use>
+                </svg>
+                Discord
+              </a>
+            </li>
+            <li>
+              <a href="https://x.com/vite_js" target="_blank">
+                <svg
+                  className="button-icon"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <use href="/icons.svg#x-icon"></use>
+                </svg>
+                Canvas?
+              </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <div className="ticks"></div>
+      <section id="spacer"></section>
+    </>
+  )
+}
+
+export default App

@@ -1,0 +1,49 @@
+.budget-progress {
+  display: flex;
+  width: 50%;
+  height: 30px;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.progress-purchased {
+  background-color: #22c55e;
+}
+
+.progress-planned {
+  background-color: #f59e0b;
+
+  background-image: linear-gradient(
+    45deg,
+    rgba(0, 0, 0, 0.35) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(0, 0, 0, 0.35) 50%,
+    rgba(0, 0, 0, 0.35) 75%,
+    transparent 75%,
+    transparent
+  );
+
+  background-size: 32px 32px;
+  animation: move-stripes 1s linear infinite;
+}
+
+.progress-remaining {
+  background-color: #64748b;
+}
+
+@keyframes move-stripes {
+  from {
+    background-position: 0 0;
+  }
+
+  to {
+    background-position: 32px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-planned {
+    animation: none;
+  }
+}
