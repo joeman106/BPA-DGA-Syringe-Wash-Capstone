@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import BudgetChart from './components/BudgetChart'
 import BudgetProgress from './components/BudgetProgress'
+import { categories } from './data/categories'
+import { componentTemplate } from './data/componentTemplate'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0);
+  const[manifest, setManifest] = useState(componentTemplate);
 
   const budgetTotal = 2200;
   const budgetPurchased = 850;
