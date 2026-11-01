@@ -9,8 +9,9 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
+  const budgetDefault = 5000
   const[manifest, setManifest] = useState(initialManifest);
-
+  const[totalBudget, setTotalBudget] = useState(budgetDefault);
 
   const budgetTotal = 2200;
   const budgetPurchased = 850;
@@ -54,7 +55,15 @@ function App() {
         <div>
           <h1>DGA Syringe Wash Budget Tracker</h1>
           <p>
-            High-level budget overview here
+            Current Budget: $
+            <input
+              className="budget-input"
+              type="number"
+              min="0"
+              step="1"
+              value={totalBudget}
+              onChange={(e) => setTotalBudget(Number(e.target.value))}
+            />
           </p>
           <p>
             Remaining budget: <code>Here</code>
