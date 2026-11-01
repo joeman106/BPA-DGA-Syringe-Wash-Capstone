@@ -9,7 +9,9 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
-  const budgetDefault = 5000
+  //Budget totals are stored and calculated in cents to minimize float errors, and converted
+  //back to dollars before display
+  const budgetDefault = 500000
   const[manifest, setManifest] = useState(initialManifest);
   const[totalBudget, setTotalBudget] = useState(budgetDefault);
 
@@ -86,7 +88,7 @@ function App() {
           className="counter"
           onClick={() => setCount((count) => count + 1)}
         >
-          Input here
+          Add Component
         </button>
       </section>
 

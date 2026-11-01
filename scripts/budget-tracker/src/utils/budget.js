@@ -1,4 +1,7 @@
-
+//Returns the remaining budget given the total budget and the component manifest in cents
+export function getRemainingBudget(manifest, budgetTotal){
+    return budgetTotal - (getPlannedTotal(manifest) + getActualTotal(manifest))
+}
 
 //Return the sum of planned/actual components using estimated or actual unit price and quantity
 export function getPlannedTotal(manifest){
@@ -26,4 +29,33 @@ export function getActualComponents(manifest){
         component =>
             component.status === "purchased"
     )
+}
+
+//Get a list of category-specific totals
+export function getCategoryTotals(manifest){
+    const actual = getActualComponents(manifest)
+    const planned = getPlannedComponents(manifest)
+
+    const actualCatTotals = actual.reduce((acc, obj) => {
+        acc[obj.category] = (acc[obj.category] || 0) + 
+        (obj.actualUnitPriceCents * obj.quantity)
+
+        return acc
+    }, {})
+
+    const plannedCatTotals = planned.reduce((acc, obj) => {
+        acc[obj.category] = (acc[obj.category] || 0) + 
+        (obj.estimatedUnitPriceCents * obj.quantity)
+
+        return acc
+    }, {})
+
+        return [...new Set([
+        ...Object.keys(actualCatTotals),
+        ...Object.keys(plannedCatTotals)
+    ])].map(name => ({
+        name,
+        value: (actualCatTotals[name] ?? 0)
+            + (plannedCatTotals[name] ?? 0)
+    }));
 }
