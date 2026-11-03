@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import BudgetChart from './components/BudgetChart'
 import BudgetProgress from './components/BudgetProgress'
+import {getActualTotal, getPlannedTotal, getRemainingBudget} from './utils.budget.js'
 import { categories } from './data/categories'
 import { initialManifest } from './data/initialManifest'
 import { componentTemplate } from './data/componentTemplate'
@@ -9,11 +10,15 @@ import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
-  //Budget totals are stored and calculated in cents to minimize float errors, and converted
-  //back to dollars before display
-  const budgetDefault = 500000
+  
+  //The display string for the total budget, input and display of the budget will be shown in dollars
+  const budgetDefaultDisplay = "5000"
+
   const[manifest, setManifest] = useState(initialManifest);
-  const[totalBudget, setTotalBudget] = useState(budgetDefault);
+  const[budgetInputDollars, setBudgetInputDollars] = useState(budgetDefaultDisplay);
+
+  //Convert budget str in dollars to cents for util functions to help minimize accumulated float errors
+  const budgetTotalCents = Math.round(Number(budgetInputDollars || 0) * 100);
 
   const budgetTotal = 2200;
   const budgetPurchased = 850;
@@ -62,9 +67,9 @@ function App() {
               className="budget-input"
               type="number"
               min="0"
-              step="1"
-              value={totalBudget}
-              onChange={(e) => setTotalBudget(Number(e.target.value))}
+              step="0.01"
+              value={budgetInputDollars}
+              onChange={(e) => setBudgetInputDollars(Number(e.target.value))}
             />
           </p>
           <p>
