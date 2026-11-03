@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import {ReactDOM} from 'react-dom'
 import BudgetChart from './components/BudgetChart'
 import BudgetProgress from './components/BudgetProgress'
 import {getActualTotal, getPlannedTotal, getRemainingBudget} from './utils/budget.js'
