@@ -1,24 +1,46 @@
 import { useState } from 'react'
 import BudgetChart from './components/BudgetChart'
 import BudgetProgress from './components/BudgetProgress'
+import {getActualTotal, getPlannedTotal, getRemainingBudget} from './utils/budget.js'
+import { categories } from './data/categories'
+import { initialManifest } from './data/initialManifest'
+import { componentTemplate } from './data/componentTemplate'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0);
+  
+  //The display string for the total budget, input and display of the budget will be shown in dollars
+  const budgetDefaultDisplay = "5000"
 
-  const budgetTotal = 2200;
-  const budgetPurchased = 850;
-  const budgetPlanned = 950;
-  const budgetRemaining = 400;
+  const[manifest, setManifest] = useState(initialManifest);
+  const[budgetInputDollars, setBudgetInputDollars] = useState(budgetDefaultDisplay);
 
-  //Example budget data for initial pi chart design
-  //TODO: Replace value with function(s) accepting user input
-  const budgetData =[
-    {name: "Purchased", value: 850, fill: "#22c55e"},
-    {name: "Planned", value: 950, fill: "#f59e0b"},
-    {name: "Remaining", value: 400, fill: "#64748b"}
+  //Convert budget str in dollars to cents for util functions to help minimize accumulated float errors
+  const budgetTotalCents = Math.round(Number(budgetInputDollars || 0) * 100);
+
+  //Call utils to get budget data values, use them to define initial pi chart budget data
+  const budgetPurchased = getActualTotal(manifest);
+  const budgetPlanned = getPlannedTotal(manifest);
+  const budgetRemaining = getRemainingBudget(manifest, budgetTotalCents);
+
+  const budgetData = [
+    {
+      name: "Purchased",
+      value: budgetPurchased / 100,
+      fill: "#22c55e"
+    },
+    {
+      name: "Planned",
+      value: budgetPlanned / 100,
+      fill: "#f59e0b"
+    },
+    {
+      name: "Remaining",
+      value: Math.max(0, budgetRemaining) / 100,
+      fill: "#64748b"
+    }
   ];
 
   //Individual component category data for actual purchases
@@ -50,15 +72,23 @@ function App() {
         <div>
           <h1>DGA Syringe Wash Budget Tracker</h1>
           <p>
-            High-level budget overview here
+            Current Budget: $
+            <input
+              className="budget-input"
+              type="number"
+              min="0"
+              step="0.01"
+              value={budgetInputDollars}
+              onChange={(e) => setBudgetInputDollars(e.target.value)}
+            />
           </p>
           <p>
-            Remaining budget: <code>Here</code>
+            Remaining budget: ${(budgetRemaining / 100).toFixed(2)}
           </p>
         </div>
 
         <BudgetProgress
-          budgetTotal={budgetTotal}
+          budgetTotal={budgetTotalCents}
           budgetPurchased={budgetPurchased}
           budgetPlanned={budgetPlanned}
           />
@@ -71,9 +101,8 @@ function App() {
         <button
           type="button"
           className="counter"
-          onClick={() => setCount((count) => count + 1)}
         >
-          Input here
+          Add Component
         </button>
       </section>
 

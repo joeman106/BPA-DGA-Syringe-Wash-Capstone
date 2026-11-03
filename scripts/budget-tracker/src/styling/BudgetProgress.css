@@ -4,6 +4,7 @@
   height: 30px;
   overflow: hidden;
   border-radius: 8px;
+  background-color: #64748b;
 }
 
 .progress-purchased {

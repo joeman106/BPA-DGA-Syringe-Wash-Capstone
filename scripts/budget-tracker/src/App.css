@@ -1,3 +1,19 @@
+  .budget-input {
+    background: transparent;
+    border: 1px solid transparent;
+    color: inherit;
+    font: inherit;
+    width: 100px;
+    cursor: text;
+  }
+
+  .budget-input:hover,
+  .budget-input:focus {
+    border-color: #64748b;
+    border-radius: 4px;
+    outline: none;
+  }
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;

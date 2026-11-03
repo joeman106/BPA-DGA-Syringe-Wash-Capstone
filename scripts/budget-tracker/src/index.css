@@ -95,6 +95,25 @@ p {
   margin: 0;
 }
 
+.budget-input {
+  background: var(--code-bg);
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 4px 8px;
+  color: var(--text-h);
+  font-family: var(--mono);
+  font-size: 15px;
+  width: 100px;
+  cursor: text;
+  text-align: left;
+}
+
+.budget-input:hover,
+.budget-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
 code,
 .counter {
   font-family: var(--mono);
