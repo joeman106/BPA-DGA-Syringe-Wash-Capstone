@@ -106,7 +106,7 @@ export default function Dashboard() {
         <button
           type="button"
           className="manifest-input-button"
-          onClick={() => navigate()}
+          onClick={() => navigate('/add-component')}
         >
           Add Component
         </button>

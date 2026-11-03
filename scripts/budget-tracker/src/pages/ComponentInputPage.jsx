@@ -1,11 +1,22 @@
+import '../App.css'
+import '../styling/ComponentInputPage.css'
+import { useNavigate } from 'react-router';
 
 export default function ComponentInputPage() {
-    return (
-        <main>
-            <h1>Add Component</h1>
 
+    const navigate = useNavigate();
+
+    return (
+        <main className="component-input-page">
+            <h1>Add Component</h1>
+            <button
+                type="button"
+                className='return-button'
+                onClick={() => navigate('/')}>
+                    Return to Dashboard
+                </button>
             {//TODO: Add input form here
-            
+
             }
         </main>
     );
