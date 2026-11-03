@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import BudgetChart from './components/BudgetChart'
 import BudgetProgress from './components/BudgetProgress'
-import {getActualTotal, getPlannedTotal, getRemainingBudget} from './utils.budget.js'
+import {getActualTotal, getPlannedTotal, getRemainingBudget} from './utils/budget.js'
 import { categories } from './data/categories'
 import { initialManifest } from './data/initialManifest'
 import { componentTemplate } from './data/componentTemplate'
@@ -20,17 +20,27 @@ function App() {
   //Convert budget str in dollars to cents for util functions to help minimize accumulated float errors
   const budgetTotalCents = Math.round(Number(budgetInputDollars || 0) * 100);
 
-  const budgetTotal = 2200;
-  const budgetPurchased = 850;
-  const budgetPlanned = 950;
-  const budgetRemaining = 400;
+  //Call utils to get budget data values, use them to define initial pi chart budget data
+  const budgetPurchased = getActualTotal(manifest);
+  const budgetPlanned = getPlannedTotal(manifest);
+  const budgetRemaining = getRemainingBudget(manifest, budgetTotalCents);
 
-  //Example budget data for initial pi chart design
-  //TODO: Replace value with function(s) accepting user input
-  const budgetData =[
-    {name: "Purchased", value: 850, fill: "#22c55e"},
-    {name: "Planned", value: 950, fill: "#f59e0b"},
-    {name: "Remaining", value: 400, fill: "#64748b"}
+  const budgetData = [
+    {
+      name: "Purchased",
+      value: budgetPurchased / 100,
+      fill: "#22c55e"
+    },
+    {
+      name: "Planned",
+      value: budgetPlanned / 100,
+      fill: "#f59e0b"
+    },
+    {
+      name: "Remaining",
+      value: Math.max(0, budgetRemaining) / 100,
+      fill: "#64748b"
+    }
   ];
 
   //Individual component category data for actual purchases
@@ -69,16 +79,16 @@ function App() {
               min="0"
               step="0.01"
               value={budgetInputDollars}
-              onChange={(e) => setBudgetInputDollars(Number(e.target.value))}
+              onChange={(e) => setBudgetInputDollars(e.target.value)}
             />
           </p>
           <p>
-            Remaining budget: <code>Here</code>
+            Remaining budget: ${(budgetRemaining / 100).toFixed(2)}
           </p>
         </div>
 
         <BudgetProgress
-          budgetTotal={budgetTotal}
+          budgetTotal={budgetTotalCents}
           budgetPurchased={budgetPurchased}
           budgetPlanned={budgetPlanned}
           />
@@ -91,7 +101,6 @@ function App() {
         <button
           type="button"
           className="counter"
-          onClick={() => setCount((count) => count + 1)}
         >
           Add Component
         </button>
