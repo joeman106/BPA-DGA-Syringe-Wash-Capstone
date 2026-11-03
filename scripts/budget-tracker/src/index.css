@@ -105,7 +105,7 @@ p {
   font-size: 15px;
   width: 100px;
   cursor: text;
-  text-align: center;
+  text-align: left;
 }
 
 .budget-input:hover,
