@@ -10,6 +10,7 @@ import { componentTemplate } from '../data/componentTemplate'
 import reactLogo from '../assets/react.svg'
 import viteLogo from '../assets/vite.svg'
 import '../App.css'
+import '../styling/Dashboard.css'
 
 export default function Dashboard() {
   
