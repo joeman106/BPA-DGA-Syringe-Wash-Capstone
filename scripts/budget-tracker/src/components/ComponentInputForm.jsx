@@ -10,6 +10,10 @@ function ComponentInputForm(){
         () => ({ ...componentTemplate})
     )
 
+    //State to store the user input of the price as it is inputted in dollars but operations are
+    //done in cents
+    const [priceInputDollars, setPriceInputDollars] = useState("")
+
     //Generic entry change handler, when new input of any type (categorical, numeric, text)
     //is inputted, the handler is called with the name, value, and type of value and uses the
     //manifest entry set state value to modify it
@@ -82,32 +86,24 @@ function ComponentInputForm(){
                     onChange={entryChangeHandler}
                 />
            </div>
+           
+            <div className="form-field">
+                <label htmlFor="component-price">
+                    {manifestEntry.status === "planned"
+                        ? "Estimated Unit Price ($)"
+                        : "Actual Unit Price ($)"}
+                </label>
 
-            <div className='form-field'>
-                <label htmlFor='est-unit-price'>Estimated Price Per Unit (If a Planned Purchase) $</label>
                 <input
-                    id="est-unit-price"
-                    name="estUnitPriceCents"
+                    id="component-price"
                     type="number"
                     min="0"
                     step="0.01"
-                    value={manifestEntry.estUnitPriceCents}
-                    onChange={entryChangeHandler}
+                    value={priceInputDollars}
+                    onChange={(e) => setPriceInputDollars(e.target.value)}
+                    required
                 />
-           </div>
-
-            <div className='form-field'>
-                <label htmlFor='act-unit-price'>Actual Price Per Unit (If an Actual Purchase) $</label>
-                <input
-                    id="act-unit-price"
-                    name="actUnitPriceCents"
-                    type="number"
-                    min="0"
-                    step="0.01"
-                    value={manifestEntry.actUnitPriceCents}
-                    onChange={entryChangeHandler}
-                />
-           </div>
+            </div>
 
             <div className='form-field'>
                 <label htmlFor='component-url'>URL/Link to Component Docs (If Available) </label>
