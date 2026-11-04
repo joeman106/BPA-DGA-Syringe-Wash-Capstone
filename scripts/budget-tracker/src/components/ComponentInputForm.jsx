@@ -119,6 +119,12 @@ function ComponentInputForm(){
                     onChange={entryChangeHandler}
                 />
            </div>
+
+           <div className = "form-actions">
+                <button type ="submit" className = "form-submit-button">
+                    Add Component
+                </button>
+           </div>
         </form>
     )
 }
