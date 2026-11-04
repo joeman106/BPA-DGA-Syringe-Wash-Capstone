@@ -75,6 +75,7 @@ function ComponentInputForm(){
                 <input
                     id="component-quantity"
                     name="quantity"
+                    type="number"
                     min="1"
                     step="1"
                     value={manifestEntry.quantity}
@@ -87,6 +88,7 @@ function ComponentInputForm(){
                 <input
                     id="est-unit-price"
                     name="estUnitPriceCents"
+                    type="number"
                     min="0"
                     step="0.01"
                     value={manifestEntry.estUnitPriceCents}
@@ -99,6 +101,7 @@ function ComponentInputForm(){
                 <input
                     id="act-unit-price"
                     name="actUnitPriceCents"
+                    type="number"
                     min="0"
                     step="0.01"
                     value={manifestEntry.actUnitPriceCents}
