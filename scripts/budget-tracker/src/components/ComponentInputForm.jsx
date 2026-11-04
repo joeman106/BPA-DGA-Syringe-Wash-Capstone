@@ -32,7 +32,7 @@ function ComponentInputForm(){
            <div className='form-field'>
             <label htmlFor='component-name'>Component Name </label>
             <input
-                id="component-id"
+                id="component-name"
                 name="name"
                 type="text"
                 placeholder="e.g Solenoid Valve"
@@ -44,7 +44,7 @@ function ComponentInputForm(){
            <div className='form-field'>
                 <label htmlFor='component-status'>Planned or Actual Purchase? </label>
                 <select
-                    id="id" 
+                    id="component-status" 
                     name="status"
                     value={manifestEntry.status}
                     onChange={entryChangeHandler}
@@ -57,7 +57,7 @@ function ComponentInputForm(){
            <div className='form-field'>
                 <label htmlFor='component-category'>Component Category? </label>
                 <select
-                    id="id"
+                    id="component-category"
                     name="category"
                     value={manifestEntry.category}
                     onChange={entryChangeHandler}
@@ -73,7 +73,7 @@ function ComponentInputForm(){
             <div className='form-field'>
                 <label htmlFor='component-quantity'>Planned/Actual Purchase Quantity </label>
                 <input
-                    id="id"
+                    id="component-quantity"
                     name="quantity"
                     min="1"
                     step="1"
@@ -85,7 +85,7 @@ function ComponentInputForm(){
             <div className='form-field'>
                 <label htmlFor='est-unit-price'>Estimated Price Per Unit (If a Planned Purchase) $</label>
                 <input
-                    id="id"
+                    id="est-unit-price"
                     name="estUnitPriceCents"
                     min="0"
                     step="0.01"
@@ -97,7 +97,7 @@ function ComponentInputForm(){
             <div className='form-field'>
                 <label htmlFor='act-unit-price'>Actual Price Per Unit (If an Actual Purchase) $</label>
                 <input
-                    id="id"
+                    id="act-unit-price"
                     name="actUnitPriceCents"
                     min="0"
                     step="0.01"
@@ -107,9 +107,9 @@ function ComponentInputForm(){
            </div>
 
             <div className='form-field'>
-                <label htmlFor='component-category'>URL/Link to Component Docs (If Available) </label>
+                <label htmlFor='component-url'>URL/Link to Component Docs (If Available) </label>
                 <input
-                    id="id"
+                    id="component-url"
                     name="componentDocURL"
                     type="text"
                     value={manifestEntry.componentDocURL}
