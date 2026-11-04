@@ -1,5 +1,6 @@
 import '../App.css'
 import '../styling/ComponentInputPage.css'
+import ComponentInputForm from '../components/ComponentInputForm';
 import { useNavigate } from 'react-router';
 
 export default function ComponentInputPage() {
@@ -15,8 +16,10 @@ export default function ComponentInputPage() {
                 onClick={() => navigate('/')}>
                     Return to Dashboard
                 </button>
-            {//TODO: Add input form here
+            {
+                <ComponentInputForm>
 
+                </ComponentInputForm>
             }
         </main>
     );

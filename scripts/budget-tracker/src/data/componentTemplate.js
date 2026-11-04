@@ -15,5 +15,5 @@ export const componentTemplate = {
 
     //If available/relevant, link to documentation surrounding the component
     componentDocURL: ""
-}
+};
 
