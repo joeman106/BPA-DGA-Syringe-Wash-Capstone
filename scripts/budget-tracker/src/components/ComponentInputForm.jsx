@@ -42,6 +42,7 @@ function ComponentInputForm(){
                 placeholder="e.g Solenoid Valve"
                 value={manifestEntry.name}
                 onChange={entryChangeHandler}
+                required
                 />
            </div>
 
@@ -52,6 +53,7 @@ function ComponentInputForm(){
                     name="status"
                     value={manifestEntry.status}
                     onChange={entryChangeHandler}
+                    required
                 >
                     <option value="planned">Planned Purchase</option>
                     <option value="actual">Actual Purchase</option>
@@ -65,6 +67,7 @@ function ComponentInputForm(){
                     name="category"
                     value={manifestEntry.category}
                     onChange={entryChangeHandler}
+                    required
                 >
                     {categories.map(category => (
                         <option key={category.id} value={category.id}>
@@ -84,9 +87,10 @@ function ComponentInputForm(){
                     step="1"
                     value={manifestEntry.quantity}
                     onChange={entryChangeHandler}
+                    required
                 />
            </div>
-           
+
             <div className="form-field">
                 <label htmlFor="component-price">
                     {manifestEntry.status === "planned"
