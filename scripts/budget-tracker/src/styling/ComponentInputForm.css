@@ -1,0 +1,158 @@
+
+/* Main form container */
+.component-input-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+
+    width: min(100%, 640px);
+    margin: 24px auto 48px;
+    padding: 32px;
+
+    box-sizing: border-box;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+
+    font-family: var(--sans);
+    text-align: left;
+}
+
+/* Individual form fields */
+.component-input-form .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Input labels */
+.component-input-form .form-field label {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-h);
+    line-height: 1.4;
+}
+
+/* Text, numeric, URL inputs and dropdowns */
+.component-input-form input,
+.component-input-form select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+
+    box-sizing: border-box;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+
+    background: var(--code-bg);
+    color: var(--text-h);
+
+    font-family: var(--sans);
+    font-size: 15px;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease,
+        background-color 0.2s ease;
+}
+
+/* Placeholder text */
+.component-input-form input::placeholder {
+    color: var(--text);
+    opacity: 0.7;
+}
+
+/* Subtle hover effect */
+.component-input-form input:hover,
+.component-input-form select:hover {
+    border-color: var(--accent-border);
+}
+
+/* Highlight the currently selected field */
+.component-input-form input:focus,
+.component-input-form select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+/* Dropdown interactions */
+.component-input-form select {
+    cursor: pointer;
+}
+
+/* Submission section */
+.component-input-form .form-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 8px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border);
+}
+
+/* Add Component button */
+.component-input-form .form-submit-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 10px 24px;
+
+    background: var(--accent);
+    color: #fff;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        opacity 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.component-input-form .form-submit-button:hover {
+    opacity: 0.9;
+    box-shadow: 0 4px 12px var(--accent-bg);
+    transform: translateY(-1px);
+}
+
+.component-input-form .form-submit-button:active {
+    transform: translateY(0);
+}
+
+.component-input-form .form-submit-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* Dark mode button contrast */
+@media (prefers-color-scheme: dark) {
+    .component-input-form .form-submit-button {
+        color: var(--bg);
+    }
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .component-input-form {
+        padding: 20px;
+        gap: 18px;
+        margin: 16px auto 32px;
+    }
+
+    .component-input-form .form-submit-button {
+        width: 100%;
+    }
+}
