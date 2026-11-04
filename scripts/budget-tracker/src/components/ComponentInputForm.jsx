@@ -62,13 +62,11 @@ function ComponentInputForm(){
                     value={manifestEntry.category}
                     onChange={entryChangeHandler}
                 >
-                    <option value= "sensors">Sensors</option>
-                    <option value= "wiring">Wiring</option>
-                    <option value= "controllers">Controllers</option>
-                    <option value= "pcbs">PCBs</option>
-                    <option value= "pumps-valves">Pumps/Valves</option>
-                    <option value= "machining">Machining (Inc. Material Costs)</option>
-                    <option value= "misc">Misc</option>
+                    {categories.map(category => (
+                        <option key={category.id} value={category.id}>
+                            {category.label}
+                        </option>
+                    ))}
                 </select>
            </div>
 
