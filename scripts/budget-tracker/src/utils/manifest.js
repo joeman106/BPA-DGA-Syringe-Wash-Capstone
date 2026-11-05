@@ -21,11 +21,12 @@ export const getComponentById = (manifest, id) => {
     return manifest.find(component => component.id === id);
 }
 
-//Increment the quantity of a component given the component's ID and the current manifest
-export const incrementComponentQuantity = (manifest, componentId) => {
+//Update the quantity of a component given the component's ID and the current manifest, and the
+//amount (positive or negative) by which to update it
+export const updateComponentQuantity = (manifest, componentId, amt) => {
     return manifest.map(component =>
         component.id === componentId
-            ? { ...component, quantity: component.quantity + 1 }
+            ? { ...component, quantity: component.quantity + amt }
             : component
     );
 };
