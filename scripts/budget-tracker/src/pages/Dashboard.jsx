@@ -17,7 +17,6 @@ export default function Dashboard() {
   //The display string for the total budget, input and display of the budget will be shown in dollars
   const budgetDefaultDisplay = "5000"
 
-  const[manifest, setManifest] = useState(initialManifest);
   const[budgetInputDollars, setBudgetInputDollars] = useState(budgetDefaultDisplay);
 
   //Convert budget str in dollars to cents for util functions to help minimize accumulated float errors
