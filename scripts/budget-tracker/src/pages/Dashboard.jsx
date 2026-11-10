@@ -12,7 +12,10 @@ import viteLogo from '../assets/vite.svg'
 import '../App.css'
 import '../styling/Dashboard.css'
 
-export default function Dashboard() {
+export default function Dashboard({
+  manifest,
+  onAdjustQuantity
+}){
   
   //The display string for the total budget, input and display of the budget will be shown in dollars
   const budgetDefaultDisplay = "5000"

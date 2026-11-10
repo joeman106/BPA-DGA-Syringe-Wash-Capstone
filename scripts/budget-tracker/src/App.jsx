@@ -1,7 +1,9 @@
+import { useState } from 'react'
 import { Routes, Route, useNavigate } from 'react-router';
 import Dashboard from './pages/Dashboard.jsx'; 
 import ComponentInputPage from './pages/ComponentInputPage.jsx';
-import { addComponent, updateComponent, getComponentById, updateComponentQuantity } from './utils/manifest.js';
+import { initialManifest } from './data/initialManifest.js';
+import { addComponent, updateComponent, updateComponentQuantity } from './utils/manifest.js';
 import './App.css'
 
 function App() {
@@ -17,19 +19,27 @@ function App() {
   };
 
   const adjustQuantityHandler = (componentID, qtyUpdateAmt) => {
-    setManifest(prev => adjustQuantityHandler(prev, componentID, qtyUpdateAmt));
+    setManifest(prev => updateComponentQuantity(prev, componentID, qtyUpdateAmt));
   };
 
   return(
     <>
     <Routes>
     <Route
-      path="/" element={<Dashboard/>}
+      path="/" 
+      element={<Dashboard
+                          manifest={manifest}
+                          onAdjustQuantity={adjustQuantityHandler}
+                        />}
     />
 
     <Route
       path="/add-component"
-      element={<ComponentInputPage/>}
+      element={<ComponentInputPage
+                manifest={manifest}
+                onAddComponent={addComponentHandler}
+                onComponentUpdate ={updateComponentHandler}
+                />}
       />
     </Routes>
     </>

@@ -27,8 +27,23 @@ function ComponentInputForm(){
         }));
     };
 
+    //Add entry to the manifest using the onAdd handler from App, update unit price to cents,
+    //create a unique ID for the component using the randomUUID function
     const handleSubmit = (event) => {
         event.preventDefault();
+        
+        const componentPriceCents = Math.round(Number(priceInputDollars * 100));
+
+        const newComponent = {
+            ...manifestEntry,
+            id: crypto.randomUUID(), 
+            estUnitPriceCents: 
+                manifestEntry.status === "planned" ? componentPriceCents : 0,
+            actUnitPriceCents:
+                manifestEntry.status === "actual" ? componentPriceCents : 0
+        }
+
+        onAddComponent(newComponent)
     };
 
     return(
