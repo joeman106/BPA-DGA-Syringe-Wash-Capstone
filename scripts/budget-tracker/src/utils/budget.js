@@ -7,13 +7,13 @@ export function getRemainingBudget(manifest, budgetTotal){
 export function getPlannedTotal(manifest){
     const planned = getPlannedComponents(manifest)
     return planned.reduce((acc, obj) => 
-        acc + (obj.estimatedUnitPriceCents * obj.quantity), 0)
+        acc + (obj.estUnitPriceCents * obj.quantity), 0)
 }
 
 export function getActualTotal(manifest){
     const actual = getActualComponents(manifest)
     return actual.reduce((acc, obj) =>
-        acc + (obj.actualUnitPriceCents * obj.quantity), 0)
+        acc + (obj.actUnitPriceCents * obj.quantity), 0)
 }
 
 //Filter the manifest and return a list of only planned/actual components
@@ -38,14 +38,14 @@ export function getCategoryTotals(manifest){
 
     const actualCatTotals = actual.reduce((acc, obj) => {
         acc[obj.category] = (acc[obj.category] || 0) + 
-        (obj.actualUnitPriceCents * obj.quantity)
+        (obj.actUnitPriceCents * obj.quantity)
 
         return acc
     }, {})
 
     const plannedCatTotals = planned.reduce((acc, obj) => {
         acc[obj.category] = (acc[obj.category] || 0) + 
-        (obj.estimatedUnitPriceCents * obj.quantity)
+        (obj.estUnitPriceCents * obj.quantity)
 
         return acc
     }, {})
@@ -55,7 +55,7 @@ export function getCategoryTotals(manifest){
         ...Object.keys(plannedCatTotals)
     ])].map(name => ({
         name,
-        value: (actualCatTotals[name] ?? 0)
-            + (plannedCatTotals[name] ?? 0)
+        actual: actualCatTotals[name] ?? 0,
+        planned: plannedCatTotals[name] ?? 0
     }));
 }

@@ -22,6 +22,8 @@ function App() {
     setManifest(prev => updateComponentQuantity(prev, componentID, qtyUpdateAmt));
   };
 
+  console.log("Current Manifest:", manifest);
+
   return(
     <>
     <Routes>
@@ -44,7 +46,7 @@ function App() {
     </Routes>
     </>
   )
-}
 
+}
 
 export default App

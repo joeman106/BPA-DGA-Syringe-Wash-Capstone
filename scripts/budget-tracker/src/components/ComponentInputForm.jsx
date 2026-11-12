@@ -3,7 +3,7 @@ import '../styling/ComponentInputForm.css'
 import { componentTemplate } from '../data/componentTemplate.js'
 import { categories } from '../data/categories.js'
 
-function ComponentInputForm(){
+function ComponentInputForm({onAddComponent}){
     //Initialize new component manifest entry state via useState and the component template
     //for initial values.
     const [manifestEntry, setManifestEntry] = useState(
@@ -36,14 +36,18 @@ function ComponentInputForm(){
 
         const newComponent = {
             ...manifestEntry,
-            id: crypto.randomUUID(), 
+            id: crypto.randomUUID(),
+            name: manifestEntry.name.trim(), 
             estUnitPriceCents: 
                 manifestEntry.status === "planned" ? componentPriceCents : 0,
             actUnitPriceCents:
-                manifestEntry.status === "actual" ? componentPriceCents : 0
-        }
+                manifestEntry.status === "purchased" ? componentPriceCents : 0
+        };
 
         onAddComponent(newComponent)
+
+        setManifestEntry({...componentTemplate});
+        setPriceInputDollars("");
     };
 
     return(
@@ -71,7 +75,7 @@ function ComponentInputForm(){
                     required
                 >
                     <option value="planned">Planned Purchase</option>
-                    <option value="actual">Actual Purchase</option>
+                    <option value="purchased">Actual Purchase</option>
                 </select>
            </div>
 
@@ -84,6 +88,7 @@ function ComponentInputForm(){
                     onChange={entryChangeHandler}
                     required
                 >
+                    <option value="" disabled>Select a category</option>
                     {categories.map(category => (
                         <option key={category.id} value={category.id}>
                             {category.label}

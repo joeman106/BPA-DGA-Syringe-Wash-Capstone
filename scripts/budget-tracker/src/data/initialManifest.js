@@ -7,8 +7,8 @@ export const initialManifest = [
         category: "Sensors",
         status: "planned",
         quantity: 2,
-        estimatedUnitPriceCents: 2500,
-        actualUnitPriceCents: null
+        estUnitPriceCents: 2500,
+        actUnitPriceCents: null
     },
     {
         id: "002",
@@ -16,7 +16,7 @@ export const initialManifest = [
         category: "Pumps/Valves",
         status: "purchased",
         quantity: 3,
-        estimatedUnitPriceCents: 6000,
-        actualUnitPriceCents: 5500
+        estUnitPriceCents: 6000,
+        actUnitPriceCents: 5500
     }
 ];

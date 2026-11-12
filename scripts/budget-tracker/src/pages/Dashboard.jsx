@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 import ComponentInputPage from './ComponentInputPage.jsx';
 import BudgetChart from '../components/BudgetChart'
 import BudgetProgress from '../components/BudgetProgress'
-import {getActualTotal, getPlannedTotal, getRemainingBudget} from '../utils/budget.js'
+import {getActualTotal, getCategoryTotals, getPlannedTotal, getRemainingBudget} from '../utils/budget.js'
 import { categories } from '../data/categories'
 import { initialManifest } from '../data/initialManifest'
 import { componentTemplate } from '../data/componentTemplate'
@@ -30,6 +30,18 @@ export default function Dashboard({
   const budgetPlanned = getPlannedTotal(manifest);
   const budgetRemaining = getRemainingBudget(manifest, budgetTotalCents);
 
+  //
+  const catTotals = getCategoryTotals(manifest);
+  const catDataPurchased = catTotals.map(category => ({
+    name: category.name,
+    value: category.actual / 100
+  }));
+
+  const catDataPlanned = catTotals.map(category => ({
+    name: category.name,
+    value: category.planned / 100
+  }));
+
   const navigate = useNavigate();
 
   const budgetData = [
@@ -48,28 +60,6 @@ export default function Dashboard({
       value: Math.max(0, budgetRemaining) / 100,
       fill: "#64748b"
     }
-  ];
-
-  //Individual component category data for actual purchases
-  const componentDataPurchased = [
-    {name: "Sensors", value: 25, fill: "#22c55e"},
-    {name: "Wiring Components", value: 50, fill: "#f59e0b"},
-    {name: "Controllers", value: 100, fill:"#7C3AED"},
-    {name: "PCBs", value: 75, fill:"#64748b"},
-    {name: "Pumps/Valves", value: 300, fill: "#2563EB"},
-    {name: "Machining", value: 100, fill: "#DB2777"},
-    {name: "Misc", value: 200, fill: "#dcdf33"}
-  ];
-
-  //Component category data for planned purchases
-  const componentDataPlanned = [
-    {name: "Sensors", value: 25, fill: "#22c55e"},
-    {name: "Wiring Components", value: 50, fill: "#f59e0b"},
-    {name: "Controllers", value: 25, fill:"#7C3AED"},
-    {name: "PCBs", value: 75, fill:"#64748b"},
-    {name: "Pumps/Valves", value: 100, fill: "#2563EB"},
-    {name: "Machining", value: 100, fill: "#DB2777"},
-    {name: "Misc", value: 25, fill: "#dcdf33"}
   ];
   
 
@@ -102,8 +92,8 @@ export default function Dashboard({
 
         <BudgetChart
           budgetData={budgetData}
-          catPurchased={componentDataPurchased}
-          catPlanned={componentDataPlanned}/>
+          catPurchased={catDataPurchased}
+          catPlanned={catDataPlanned}/>
 
         <button
           type="button"
