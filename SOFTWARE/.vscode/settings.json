@@ -1,0 +1,7 @@
+{
+    // New files use LF to match .gitattributes (batch files use CRLF).
+    "files.eol": "\n",
+    "[bat]": {
+        "files.eol": "\r\n"
+    }
+}

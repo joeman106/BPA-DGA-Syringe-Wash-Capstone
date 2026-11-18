@@ -1,0 +1,104 @@
+CLAUDE NOTES - EDITING AND RUNNING THE SYRINGE WASH SOFTWARE ON WINDOWS
+=====================================================================
+
+The GUI + firmware runs on Windows as a desktop simulator (an 800x480 window
+standing in for the GIGA Display Shield; the mouse acts as touch). Hardware
+(pumps, valves, sensors) is faked in src/hardware_interfaces/hal_sim.cpp.
+
+
+1. ONE-TIME SETUP
+-----------------
+1.) Install VS Code.
+2.) Install MSYS2 (https://www.msys2.org). Any folder works; default is C:\msys64.
+3.) Open the "MSYS2 UCRT64" shell from the Start menu and run:
+        pacman -S mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-gdb mingw-w64-ucrt-x86_64-SDL2
+4.) Add <msys2 folder>\ucrt64\bin (e.g. C:\msys64\ucrt64\bin) to the Windows
+    PATH environment variable. Restart VS Code afterwards.
+    Check in a new terminal:  gcc --version   and   gdb --version
+5.) In VS Code: File > Open Folder > select the SOFTWARE folder itself (not the
+    repo root). Accept the prompt to install the recommended extensions
+    (PlatformIO IDE, C/C++). The first build downloads LVGL automatically.
+6.) Install EEZ Studio (https://www.envox.eu/studio) to edit screens.
+7.) Optional, for readable std::vector/list/unique_ptr in the debugger:
+    create C:\Users\<you>\.config\gdb\gdbinit containing one line:
+        add-auto-load-safe-path C:/msys64/ucrt64/bin
+    (use your own MSYS2 path)
+
+
+2. BUILD AND RUN
+----------------
+Quick:      double-click run.bat (builds, then opens the simulator).
+            Build errors print in the window and it stays open.
+
+VS Code:    Ctrl+Shift+B   build only
+            F5             build + run with the debugger
+            Ctrl+F5        build + run without the debugger
+            In the Run and Debug panel pick "Debug simulator".
+            Ignore the "PIO Debug" entries (PlatformIO adds them; they don't work here).
+
+CLI:        pio run -e native              build
+            .pio\build\native\program.exe  run
+
+If a build fails with "Access is denied" on program.exe, the simulator is
+still running. Close it or stop debugging, then build again.
+
+
+3. DEBUGGING
+------------
+- Variables only show while paused: set a breakpoint (click left of a line
+  number) or press the pause button.
+- Globals/statics: add them by name in the Watch panel.
+- The simulator builds with -O0, so no variables are "optimized out".
+
+
+4. EDITING SCREENS (EEZ STUDIO)
+-------------------------------
+1.) Open SyringeWashGUI.eez-project (in the SOFTWARE folder) in EEZ Studio.
+2.) Edit, then click Build (hammer icon). Code is generated into
+    src/gui/EEZOutput/. Never hand-edit files there; Build overwrites them.
+3.) Build/run in VS Code to see the change.
+
+Project settings that must stay as they are (Settings > Build):
+    Destination folder = src/gui/EEZOutput   (relative to the project file)
+    LVGL include       = lvgl.h      (not the default lvgl/lvgl.h)
+
+Variables (sliders, labels, etc.):
+- Flow support is off, so every EEZ variable is "native": EEZ generates
+  get_var_<name>() / set_var_<name>() declarations in EEZOutput/vars.h and
+  you write them in src/gui/ui_vars.cpp.
+- When you add a variable in EEZ, add its get/set functions to ui_vars.cpp,
+  or the build fails with "undefined reference to get_var_...".
+- Labels need string variables; numbers are formatted in the setter
+  (see set_var_wash_cycles in ui_vars.cpp).
+- Button actions work the same way: an EEZ action "foo" becomes
+  action_foo(lv_event_t *e) in actions.h, which you write in your own .cpp.
+
+
+5. EDITING CODE
+---------------
+src/main.cpp                 entry point and main loop
+src/app/                     wash logic, hardware-independent
+    software_components.*    creates every component, then calls init() on
+                             each so they can find each other
+    cycle_runner.*, cycle.*  wash cycles
+    *_handler.*, runtime_data.*
+src/gui/lv_conf.h            LVGL config (ours, not generated)
+src/gui/ui_vars.cpp          EEZ variable getters/setters (ours)
+src/hardware_interfaces/     hal.h = hardware API, hal_sim.cpp = simulator version
+
+Conventions (Optional):
+- One class per .h/.cpp pair. Headers start with #pragma once and
+  forward-declare classes they only point to (class Foo;) instead of
+  including them, to avoid circular includes.
+- Time is in milliseconds (uint32_t) from hal_millis(). Compare with
+  (now - start >= duration) so it survives the counter wrapping.
+- Don't block in update code (no delays or waiting loops); it freezes the GUI.
+- Only touch hardware through hal.h, so the same code runs on the GIGA.
+- New .cpp files anywhere under src/ are compiled automatically.
+
+
+6. VS CODE FILES
+----------------
+.vscode/tasks.json and launch.json are committed. PlatformIO rewrites
+launch.json but keeps "Debug simulator". c_cpp_properties.json is generated
+per machine and gitignored.

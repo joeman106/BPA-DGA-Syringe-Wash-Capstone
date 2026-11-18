@@ -1,0 +1,1 @@
+11-17-2026 Max: I'm using safe C++ memory stuff like unique_ptrs/vectors instead of "new/malloc" and "delete/free". These contain pointers to heap allocated data and free heap memory automatically when the unique_ptr/vector goes out of scope.
