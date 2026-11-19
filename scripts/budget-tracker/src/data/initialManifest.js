@@ -16,7 +16,7 @@ export const initialManifest = [
         category: "Pumps/Valves",
         status: "purchased",
         quantity: 3,
-        estUnitPriceCents: 6000,
+        estUnitPriceCents: null,
         actUnitPriceCents: 5500
     }
 ];
