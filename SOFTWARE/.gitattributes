@@ -1,0 +1,7 @@
+# Line endings for the software project.
+# Everything text is LF, both in the repo and in your working copy, so Git
+# doesn't warn about LF/CRLF conversion (overrides core.autocrlf=true).
+* text=auto eol=lf
+
+# Windows batch files need CRLF (cmd can mis-handle labels with LF).
+*.bat text eol=crlf

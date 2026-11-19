@@ -1,0 +1,30 @@
+{
+    // Build tasks for the desktop simulator (env:native in platformio.ini).
+    // Uses the PlatformIO CLI that the PlatformIO IDE extension installs.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build simulator",
+            "type": "shell",
+            "command": "${env:USERPROFILE}/.platformio/penv/Scripts/pio.exe",
+            "args": ["run", "-e", "native"],
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$gcc"],
+            "presentation": { "reveal": "always", "clear": true }
+        },
+        {
+            "label": "Clean simulator",
+            "type": "shell",
+            "command": "${env:USERPROFILE}/.platformio/penv/Scripts/pio.exe",
+            "args": ["run", "-e", "native", "-t", "clean"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Run simulator",
+            "type": "shell",
+            "command": "${workspaceFolder}/.pio/build/native/program.exe",
+            "dependsOn": "Build simulator",
+            "problemMatcher": []
+        }
+    ]
+}
