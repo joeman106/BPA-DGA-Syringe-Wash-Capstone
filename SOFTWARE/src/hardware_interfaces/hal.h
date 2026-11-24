@@ -25,5 +25,8 @@ void hal_set_valve(Valve valve, bool open);
 // Flow through the syringe line, in mL/min
 uint32_t hal_read_flow_ml_per_min();
 
+// True while the enclosure door is closed
+bool hal_door_closed();
+
 // Milliseconds since startup
 uint32_t hal_millis();

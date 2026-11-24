@@ -10,6 +10,8 @@
 #include "hardware_interfaces/hal.h"
 
 #include <memory>
+#include "app/cycle_runner.h"
+#include "app/gui_handler.h"
 #include "app/software_components.h"
 
 static const int SCREEN_WIDTH = 800;
@@ -25,9 +27,19 @@ int main()
     lv_sdl_mouse_create();
 
     ui_init();  // EEZ Studio export (src/gui/EEZOutput/ui.c)
+    software_components->gui_handler()->begin();
+
+    uint32_t last_update_ms = hal_millis();
 
     while (true) 
     {
+        const uint32_t now = hal_millis();
+        const uint32_t delta_time = now - last_update_ms;
+        last_update_ms = now;
+
+        software_components->cycle_runner()->update(delta_time);
+        software_components->gui_handler()->update(delta_time);
+
         //wash_update();
         ui_tick();  // EEZ: refreshes the active screen's bound values
         uint32_t idle_ms = lv_timer_handler();
