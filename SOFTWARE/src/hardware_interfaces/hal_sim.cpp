@@ -32,6 +32,10 @@ uint32_t hal_read_flow_ml_per_min() {
     return pump_on ? 48 + (rand() % 5) : 0;
 }
 
+bool hal_door_closed() {
+    return true;  // the simulated door is always closed
+}
+
 uint32_t hal_millis() {
     auto elapsed = std::chrono::steady_clock::now() - start_time;
     return (uint32_t)std::chrono::duration_cast<std::chrono::milliseconds>(elapsed).count();

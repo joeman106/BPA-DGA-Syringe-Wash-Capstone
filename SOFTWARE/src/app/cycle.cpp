@@ -8,9 +8,7 @@ Cycle::Cycle(uint32_t time_to_run)
 
 CycleStatus Cycle::update(uint32_t delta_time)
 {
-    time_left -= delta_time;
-    if (time_left <= 0)
-        return CycleStatus::Done;
-    else
-        return CycleStatus::Active;
+    time_left = delta_time >= time_left ? 0 : time_left - delta_time;
+    status = time_left == 0 ? CycleStatus::Done : CycleStatus::Active;
+    return status;
 }

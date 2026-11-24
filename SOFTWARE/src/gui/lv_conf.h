@@ -18,10 +18,12 @@
 #define LV_LOG_PRINTF 1
 
 /* Fonts */
+#define LV_FONT_MONTSERRAT_12 1
 #define LV_FONT_MONTSERRAT_14 1
+#define LV_FONT_MONTSERRAT_18 1
 #define LV_FONT_MONTSERRAT_20 1
 #define LV_FONT_MONTSERRAT_28 1
-#define LV_FONT_DEFAULT &lv_font_montserrat_20
+#define LV_FONT_DEFAULT &lv_font_montserrat_14  // must match EEZ Studio's preview
 
 /* Desktop simulator display + mouse driver */
 #ifdef SIMULATOR
