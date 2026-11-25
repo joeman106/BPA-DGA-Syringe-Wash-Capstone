@@ -1,32 +1,40 @@
-import { componentTemplate } from "../data/componentTemplate";
 
-
-//Add or update a component in the manifest state
-export const addComponent = (newComponent, setManifest) => {
-    setManifest(prev => [...prev, newComponent]);
+//Add a new component to the manifest
+export const addComponent = (manifest, newComponent) => {
+    return [...manifest, newComponent];
 };
 
-export const updateComponent = (updatedComponent, setManifest) => {
-    setManifest(prev =>
-        prev.map(component =>
-            component.id === updatedComponent.id
-            ? updatedComponent
+//Update an existing component in the manifest
+export const updateComponent = (manifest, updatedComponent) => {
+    return manifest.map(component =>
+        component.id === updatedComponent.id
+            ? { ...component, ...updatedComponent }
             : component
-        )
-    )
+    );
 };
 
 //Find a component given it's ID
 export const getComponentById = (manifest, id) => {
     return manifest.find(component => component.id === id);
-}
+};
 
-//Update the quantity of a component given the component's ID and the current manifest, and the
-//amount (positive or negative) by which to update it
+//Adjust the quantity of existing components
 export const updateComponentQuantity = (manifest, componentId, amt) => {
+    if (!Number.isInteger(amt)) return manifest;
+
     return manifest.map(component =>
         component.id === componentId
-            ? { ...component, quantity: component.quantity + amt }
+            ? {
+                ...component,
+                quantity: Math.max(1, component.quantity + amt)
+            }
             : component
+    );
+};
+
+//Remove a component from the manifest
+export const removeComponent = (manifest, componentId) => {
+    return manifest.filter(component =>
+        component.id !== componentId
     );
 };
