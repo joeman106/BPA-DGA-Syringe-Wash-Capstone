@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import '../styling/ComponentInputForm.css'
 import { componentTemplate } from '../data/componentTemplate.js'
 import { categories } from '../data/categories.js'
@@ -13,6 +13,11 @@ function ComponentInputForm({onAddComponent}){
     //State to store the user input of the price as it is inputted in dollars but operations are
     //done in cents
     const [priceInputDollars, setPriceInputDollars] = useState("")
+
+    //Popup/notifications indicating successful/failed component additions on form submission
+    const [notification, setNotification] = useState("")
+    //Default time notification appears on screen before disappearing
+    const notiTimeoutMs = 3000
 
     //Generic entry change handler, when new input of any type (categorical, numeric, text)
     //is inputted, the handler is called with the name, value, and type of value and uses the
@@ -46,12 +51,50 @@ function ComponentInputForm({onAddComponent}){
 
         onAddComponent(newComponent)
 
+        //Indicate component added to manifest
+        setNotification(
+            `${newComponent.name} added to manifest.`
+        );
+        
         setManifestEntry({...componentTemplate});
         setPriceInputDollars("");
     };
 
+    //Clear notification after set ms
+    useEffect(() => {
+        if (!notification) return;
+
+        const timer = setTimeout(() => {
+            setNotification("");
+        }, notiTimeoutMs);
+
+        return () => clearTimeout(timer);
+    }, [notification]);
+
     return(
         <form className="component-input-form" onSubmit={handleSubmit}>
+
+            {notification && (
+                <div className="success-toast" role="status">
+                    <span className="toast-icon">✓</span>
+
+                    <div className="toast-content">
+                        <strong>Component added!</strong>
+                        <span>{notification}</span>
+                    </div>
+
+                    <button
+                        type="button"
+                        className="toast-close"
+                        aria-label="Dismiss notification"
+                        onClick={() => setNotification("")}
+                    >
+                        ×
+                    </button>
+                </div>
+            )}
+
+
            <div className='form-field'>
             <label htmlFor='component-name'>Component Name </label>
             <input
