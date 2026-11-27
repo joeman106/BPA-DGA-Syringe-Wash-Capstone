@@ -1,22 +1,25 @@
-//dummy data for manifest util tests
+
+// Dummy data for manifest utility tests
 
 export const initialManifest = [
     {
         id: "001",
         name: "Pressure Sensor",
-        category: "Sensors",
+        category: "sensors",
         status: "planned",
         quantity: 2,
-        estimatedUnitPriceCents: 2500,
-        actualUnitPriceCents: null
+        estUnitPriceCents: 2500,
+        actUnitPriceCents: 0,
+        componentDocURL: ""
     },
     {
         id: "002",
         name: "Solenoid Valve",
-        category: "Pumps/Valves",
+        category: "pumps-valves",
         status: "purchased",
         quantity: 3,
-        estimatedUnitPriceCents: 6000,
-        actualUnitPriceCents: 5500
+        estUnitPriceCents: 0,
+        actUnitPriceCents: 5500,
+        componentDocURL: ""
     }
 ];

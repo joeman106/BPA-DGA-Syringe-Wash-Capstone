@@ -5,7 +5,7 @@ export const componentTemplate = {
     name:"",
 
     //Planned expenditure vs actual
-    status:"Planned", 
+    status:"planned", 
     category:"",
     quantity: 1,
 
@@ -15,5 +15,5 @@ export const componentTemplate = {
 
     //If available/relevant, link to documentation surrounding the component
     componentDocURL: ""
-}
+};
 

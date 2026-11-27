@@ -37,7 +37,7 @@ The total budget should be easily modifiable as it is subject to change if neces
 web-based and shared with all members through a permanent discord link, and the source code should be
 maintained in the project repository.
 
----
+--- 
 
 ### OPEN-003 Centralized Requirement Tracking
 
