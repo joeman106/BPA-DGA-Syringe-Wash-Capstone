@@ -137,6 +137,86 @@
     outline-offset: 3px;
 }
 
+.success-toast {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    min-width: 280px;
+    padding: 16px;
+
+    background: #202922;
+    border: 1px solid #365a40;
+    border-radius: 10px;
+    color: #f0fdf4;
+
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.3);
+
+    animation: toast-enter 0.25s ease-out;
+}
+
+.toast-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    background: #294a33;
+    color: #86efac;
+    font-size: 20px;
+}
+
+.toast-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    text-align: left;
+}
+
+.toast-content strong {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.toast-content span {
+    font-size: 0.85rem;
+    color: #9bb5a2;
+}
+
+.toast-close {
+    background: transparent;
+    border: none;
+    color: #9bb5a2;
+    font-size: 22px;
+    padding: 4px;
+    cursor: pointer;
+}
+
+.toast-close:hover {
+    color: white;
+}
+
+@keyframes toast-enter {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
 /* Dark mode button contrast */
 @media (prefers-color-scheme: dark) {
     .component-input-form .form-submit-button {
