@@ -30,17 +30,28 @@ export default function Dashboard({
   const budgetPlanned = getPlannedTotal(manifest);
   const budgetRemaining = getRemainingBudget(manifest, budgetTotalCents);
 
-  //
-  const catTotals = getCategoryTotals(manifest);
-  const catDataPurchased = catTotals.map(category => ({
-    name: category.name,
-    value: category.actual / 100
-  }));
 
-  const catDataPlanned = catTotals.map(category => ({
-    name: category.name,
-    value: category.planned / 100
-  }));
+  const catTotals = getCategoryTotals(manifest);
+
+  //Convert raw categorical data into human-readable data for the charts
+  const catDataPurchased = catTotals
+      .filter(category => category.actual > 0)
+      .map(category => ({
+          name: categories.find(c => c.id === category.name)?.label
+              ?? category.name,
+          value: category.actual / 100,
+          fill: categories.find(c => c.id === category.name)?.color
+      }));
+
+  const catDataPlanned = catTotals
+      .filter(category => category.planned > 0)
+      .map(category => ({
+          name: categories.find(c => c.id === category.name)?.label
+              ?? category.name,
+          value: category.planned / 100,
+          fill: categories.find(c => c.id === category.name)?.color
+      }));
+
 
   const navigate = useNavigate();
 
