@@ -106,13 +106,24 @@ export default function Dashboard({
           catPurchased={catDataPurchased}
           catPlanned={catDataPlanned}/>
 
-        <button
-          type="button"
-          className="manifest-input-button"
-          onClick={() => navigate('/add-component')}
-        >
-          Add Component
-        </button>
+        <div className = "manifest-button-container">
+            <button
+              type="button"
+              className="manifest-input-button"
+              onClick={() => navigate('/add-component')}
+            >
+              Add Component
+            </button>
+
+            <button
+              type="button"
+              className="manifest-input-button"
+              onClick={() => navigate('/manifest-view')}
+            >
+            View or Update Manifest
+          </button>
+        </div>
+
       </section>
 
       <div className="ticks"></div>

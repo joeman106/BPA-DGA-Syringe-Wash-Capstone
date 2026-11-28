@@ -1,5 +1,6 @@
 import '../App.css'
 import '../styling/ComponentInputPage.css'
+import ManifestRow from '../components/ManifestRow';
 import { useNavigate } from 'react-router';
 
 
