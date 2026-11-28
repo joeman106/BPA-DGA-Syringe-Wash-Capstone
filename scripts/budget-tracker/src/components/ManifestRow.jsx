@@ -49,7 +49,30 @@ function ManifestRow({
             </td>
 
             <td className="manifest-row-quantity">
-                {quantity}
+                <div className="manifest-quantity-controls">
+                    <button
+                        type="button"
+                        className="manifest-quantity-button"
+                        onClick={() => onAdjustQuantity(id, -1)}
+                        disabled={quantity <= 1}
+                        aria-label="Decrease quantity"
+                    >
+                        −
+                    </button>
+
+                    <span className="manifest-quantity-value">
+                        {quantity}
+                    </span>
+
+                    <button
+                        type="button"
+                        className="manifest-quantity-button"
+                        onClick={() => onAdjustQuantity(id, 1)}
+                        aria-label="Increase quantity"
+                    >
+                        +
+                    </button>
+                </div>
             </td>
 
             <td className = "manifest-row-unit-price">
