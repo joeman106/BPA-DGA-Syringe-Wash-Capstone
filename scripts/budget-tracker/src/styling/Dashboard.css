@@ -17,6 +17,14 @@
   outline: none;
 }
 
+.manifest-button-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    padding: 10px;
+}
+
 code,
 .manifest-input-button {
   font-family: var(--mono);
