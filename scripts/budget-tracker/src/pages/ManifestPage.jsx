@@ -53,7 +53,7 @@ function ManifestPage({
                 <ComponentEditForm
                     key={editingComponent.id}
                     component={editingComponent}
-                    onSave={onComponentUpdate}
+                    onSave={saveHandler}
                     onCancel={() => setEditingComponentId(null)}
                 />
             )}
