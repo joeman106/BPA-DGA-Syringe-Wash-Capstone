@@ -3,11 +3,12 @@ import '../styling/ComponentInputPage.css'
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import ManifestTable from '../components/ManifestTable';
-
+import ComponentEditForm from '../components/ComponentEditForm';
 
 function ManifestPage({ 
     manifest,
     onAdjustQuantity,
+    onComponentUpdate
  }){
 
     const navigate = useNavigate();
@@ -23,6 +24,12 @@ function ManifestPage({
         setEditingComponentId(componentID)
     }
 
+    // Update the selected component w/user inputted changes and close the editing modal
+    const saveHandler = (updatedComponent) => {
+        onComponentUpdate(updatedComponent);
+        setEditingComponentId(null);
+    };
+
     return (
         <main className="manifest-page">
             <h1>Component Manifest</h1>
@@ -37,11 +44,20 @@ function ManifestPage({
             </button>
             
             <ManifestTable
-            manifest = {manifest}
-            onAdjustQuantity={onAdjustQuantity}
-            onEdit = {editingComponentHandler}
+                manifest = {manifest}
+                onAdjustQuantity={onAdjustQuantity}
+                onEdit = {editingComponentHandler}
             />
-            
+
+            {editingComponent && (
+                <ComponentEditForm
+                    key={editingComponent.id}
+                    component={editingComponent}
+                    onSave={onComponentUpdate}
+                    onCancel={() => setEditingComponentId(null)}
+                />
+            )}
+
         </main>
     );
 }

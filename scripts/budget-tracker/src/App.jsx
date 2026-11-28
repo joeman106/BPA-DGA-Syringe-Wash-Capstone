@@ -23,10 +23,6 @@ function App() {
     setManifest(prev => updateComponentQuantity(prev, componentID, qtyUpdateAmt));
   };
 
-  const editComponentHandler = (componentID) => {
-    setEditingComponentId(componentID)
-  }
-
   console.log("Current Manifest:", manifest);
 
   return(
@@ -54,6 +50,7 @@ function App() {
       element={<ManifestPage
                 manifest={manifest}
                 onAdjustQuantity={adjustQuantityHandler}
+                onComponentUpdate={updateComponentHandler}
               />}
       />
 
