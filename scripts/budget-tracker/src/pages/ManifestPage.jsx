@@ -1,11 +1,13 @@
 import '../App.css'
 import '../styling/ComponentInputPage.css'
-import ManifestRow from '../components/ManifestRow';
 import { useNavigate } from 'react-router';
 import ManifestTable from '../components/ManifestTable';
 
 
-export default function ManifestPage({ manifest }){
+function ManifestPage({ 
+    manifest,
+    onAdjustQuantity
+ }){
 
     const navigate = useNavigate();
 
@@ -23,7 +25,11 @@ export default function ManifestPage({ manifest }){
             </button>
             
             <ManifestTable
-            manifest = {manifest}/>
+            manifest = {manifest}
+            onAdjustQuantity={onAdjustQuantity}
+            />
         </main>
     );
 }
+
+export default ManifestPage

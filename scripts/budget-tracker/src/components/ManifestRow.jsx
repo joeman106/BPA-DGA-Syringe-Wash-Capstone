@@ -32,6 +32,9 @@ function ManifestRow({
         component.id === category
     )
 
+    //Capitalize the first letter of the status for the display
+    const statusDisplay = status.charAt(0).toUpperCase() + status.slice(1);
+
     return(
         <tr className="manifest-row">
             <td className="manifest-row-name">
@@ -45,7 +48,7 @@ function ManifestRow({
             {/*Dynamically generate styling classname based on purchase status, planned/actual purchases
             will have different styling*/}
             <td className={`manifest-status manifest-status--${status}`}>
-                {status}
+                {statusDisplay}
             </td>
 
             <td className="manifest-row-quantity">

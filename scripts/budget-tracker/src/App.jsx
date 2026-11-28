@@ -31,17 +31,17 @@ function App() {
     <Route
       path="/" 
       element={<Dashboard
-                          manifest={manifest}
-                          onAdjustQuantity={adjustQuantityHandler}
-                        />}
+                  manifest={manifest}
+                  onAdjustQuantity={adjustQuantityHandler}
+                />}
     />
 
     <Route
       path="/add-component"
       element={<ComponentInputPage
-                manifest={manifest}
-                onAddComponent={addComponentHandler}
-                onComponentUpdate ={updateComponentHandler}
+                  manifest={manifest}
+                  onAddComponent={addComponentHandler}
+                  onComponentUpdate ={updateComponentHandler}
                 />}
       />
 
@@ -49,6 +49,7 @@ function App() {
       path="/manifest-view"
       element={<ManifestPage
                 manifest={manifest}
+                onAdjustQuantity={adjustQuantityHandler}
               />}
       />
 

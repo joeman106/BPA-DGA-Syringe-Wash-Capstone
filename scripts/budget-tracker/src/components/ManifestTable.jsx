@@ -26,6 +26,7 @@ function ManifestTable({
                 {manifest.map(component => (
                     <ManifestRow
                         key={component.id}
+                        onAdjustQuantity={onAdjustQuantity}
                         component={component}
                     />
                 ))}
