@@ -23,6 +23,10 @@ function App() {
     setManifest(prev => updateComponentQuantity(prev, componentID, qtyUpdateAmt));
   };
 
+  const editComponentHandler = (componentID) => {
+    setEditingComponentId(componentID)
+  }
+
   console.log("Current Manifest:", manifest);
 
   return(

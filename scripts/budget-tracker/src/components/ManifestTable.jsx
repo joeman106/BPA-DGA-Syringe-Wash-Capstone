@@ -28,6 +28,7 @@ function ManifestTable({
                         key={component.id}
                         onAdjustQuantity={onAdjustQuantity}
                         component={component}
+                        onEdit={onEdit}
                     />
                 ))}
             </tbody>
