@@ -1,0 +1,38 @@
+import ManifestRow from "./ManifestRow";
+import "../styling/ManifestTable.css"
+
+function ManifestTable({
+    manifest,
+    onEdit,
+    onDelete,
+    onAdjustQuantity
+}){
+
+    return(
+        <table className="manifest-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Quantity</th>
+                    <th>Unit Price</th>
+                    <th>Total Price</th>
+                    <th>Docs</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {manifest.map(component => (
+                    <ManifestRow
+                        key={component.id}
+                        component={component}
+                    />
+                ))}
+            </tbody>
+        </table>
+    )
+
+}
+
+export default ManifestTable

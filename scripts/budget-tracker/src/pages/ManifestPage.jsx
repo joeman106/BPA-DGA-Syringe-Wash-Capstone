@@ -2,6 +2,7 @@ import '../App.css'
 import '../styling/ComponentInputPage.css'
 import ManifestRow from '../components/ManifestRow';
 import { useNavigate } from 'react-router';
+import ManifestTable from '../components/ManifestTable';
 
 
 export default function ManifestPage({ manifest }){
@@ -20,29 +21,9 @@ export default function ManifestPage({ manifest }){
             >
                 Return to Dashboard
             </button>
-
-            <table className="manifest-table">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>Category</th>
-                        <th>Status</th>
-                        <th>Quantity</th>
-                        <th>Unit Price</th>
-                        <th>Total Price</th>
-                        <th>Docs</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {manifest.map(component => (
-                        <ManifestRow
-                            key={component.id}
-                            component={component}
-                        />
-                    ))}
-                </tbody>
-            </table>
+            
+            <ManifestTable
+            manifest = {manifest}/>
         </main>
     );
 }
