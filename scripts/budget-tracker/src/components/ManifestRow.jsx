@@ -100,6 +100,28 @@ function ManifestRow({
                     <span className="manifest-no-docs">N/A</span>
                 )}
             </td>
+
+            <td className = "action-buttons">
+                <div className="action-buttons-container">
+                    <button
+                        type="button"
+                        className = "edit-component-button"
+                        aria-label = "Edit Component">
+
+                            Edit
+                    </button>
+
+                    <button
+                        type="button"
+                        className = "delete-component-button"
+                        onClick={() => onDelete(id)}
+                        aria-label = "Delete Component">
+
+                            Delete
+                    </button>
+
+                </div>
+            </td>
         </tr>
     )
 
