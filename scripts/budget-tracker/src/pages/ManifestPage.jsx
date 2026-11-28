@@ -41,6 +41,7 @@ function ManifestPage({
             onAdjustQuantity={onAdjustQuantity}
             onEdit = {editingComponentHandler}
             />
+            
         </main>
     );
 }

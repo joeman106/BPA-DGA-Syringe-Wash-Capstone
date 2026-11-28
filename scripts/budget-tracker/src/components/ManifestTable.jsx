@@ -30,6 +30,8 @@ function ManifestTable({
                         component={component}
                         onEdit={onEdit}
                     />
+
+                    
                 ))}
             </tbody>
         </table>

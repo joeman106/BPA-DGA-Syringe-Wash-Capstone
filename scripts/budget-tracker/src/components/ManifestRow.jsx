@@ -108,7 +108,6 @@ function ManifestRow({
                         className = "edit-component-button"
                         onClick={() => onEdit(id)}
                         aria-label = "Edit Component">
-
                             Edit
                     </button>
 
