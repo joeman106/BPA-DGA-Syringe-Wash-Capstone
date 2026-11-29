@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Routes, Route, useNavigate } from 'react-router';
+import EditorLogin from './components/EditorLogin.jsx';
 import Dashboard from './pages/Dashboard.jsx'; 
 import ComponentInputPage from './pages/ComponentInputPage.jsx';
 import ManifestPage from './pages/ManifestPage.jsx';
@@ -86,6 +87,7 @@ function App() {
 
   return(
     <>
+    <EditorLogin/>
     <Routes>
     <Route
       path="/" 
