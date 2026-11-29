@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { categories } from '../data/categories.js';
 import '../styling/ComponentEditForm.css';
 import '../styling/ComponentInputForm.css';
@@ -8,6 +8,10 @@ function ComponentEditForm({
     onSave,
     onCancel
 }){
+    const [isSaving, setIsSaving] = useState(false);
+    const [saveError, setSaveError] = useState('');
+    const savingRef = useRef(false);
+
     const [manifestEntry, setManifestEntry] = useState(
         () => ({... component})
     )
@@ -31,8 +35,10 @@ function ComponentEditForm({
         }));
     };
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
     event.preventDefault();
+        if (savingRef.current) return;
+        setSaveError('');
 
     const name = manifestEntry.name.trim();
     const quantity = Number(manifestEntry.quantity);
@@ -45,11 +51,11 @@ function ComponentEditForm({
         quantity < 1 ||
         !priceInputDollars.trim() ||
         !Number.isFinite(price) ||
-        price < 0 ||
+        price <= 0 ||
         !categories.some(cat => cat.id === manifestEntry.category) ||
         !["planned", "purchased"].includes(manifestEntry.status)
     ) {
-        alert("Please enter valid component information.");
+        setSaveError('Enter valid component information and a price of at least $0.01.');
         return;
     }
 
@@ -75,15 +81,25 @@ function ComponentEditForm({
                 : manifestEntry.actUnitPriceCents
     };
 
-        onSave(updatedComponent);
+        savingRef.current = true;
+        setIsSaving(true);
+        try {
+            await onSave(updatedComponent);
+        } catch (error) {
+            setSaveError(error.message ?? 'Could not save changes. Your input has been kept.');
+        } finally {
+            savingRef.current = false;
+            setIsSaving(false);
+        }
     };
 
         return(
-        <form className="component-input-form" onSubmit={handleSubmit}>
+        <form className="component-input-form" onSubmit={handleSubmit} aria-busy={isSaving}>
+            {saveError && <p role="alert">{saveError}</p>}
 
            <div className='form-field'>
             <label htmlFor='component-name'>Component Name </label>
-            <input
+            <input disabled={isSaving}
                 id="component-name"
                 name="name"
                 type="text"
@@ -96,7 +112,7 @@ function ComponentEditForm({
 
            <div className='form-field'>
                 <label htmlFor='component-status'>Planned or Actual Purchase? </label>
-                <select
+                <select disabled={isSaving}
                     id="component-status" 
                     name="status"
                     value={manifestEntry.status}
@@ -110,7 +126,7 @@ function ComponentEditForm({
 
            <div className='form-field'>
                 <label htmlFor='component-category'>Component Category? </label>
-                <select
+                <select disabled={isSaving}
                     id="component-category"
                     name="category"
                     value={manifestEntry.category}
@@ -128,7 +144,7 @@ function ComponentEditForm({
 
             <div className='form-field'>
                 <label htmlFor='component-quantity'>Planned/Actual Purchase Quantity </label>
-                <input
+                <input disabled={isSaving}
                     id="component-quantity"
                     name="quantity"
                     type="number"
@@ -147,10 +163,10 @@ function ComponentEditForm({
                         : "Actual Unit Price ($)"}
                 </label>
 
-                <input
+                <input disabled={isSaving}
                     id="component-price"
                     type="number"
-                    min="0"
+                    min="0.01"
                     step="0.01"
                     value={priceInputDollars}
                     onChange={(e) => setPriceInputDollars(e.target.value)}
@@ -160,7 +176,7 @@ function ComponentEditForm({
 
             <div className='form-field'>
                 <label htmlFor='component-url'>URL/Link to Component Docs (If Available) </label>
-                <input
+                <input disabled={isSaving}
                     id="component-url"
                     name="componentDocURL"
                     type="text"
@@ -170,7 +186,7 @@ function ComponentEditForm({
            </div>
 
             <div className="form-actions">
-                <button
+                <button disabled={isSaving}
                     type="button"
                     className="form-cancel-button"
                     onClick={onCancel}
@@ -178,11 +194,11 @@ function ComponentEditForm({
                     Cancel
                 </button>
 
-                <button
+                <button disabled={isSaving}
                     type="submit"
                     className="form-submit-button"
                 >
-                    Save Changes
+                    {isSaving ? 'Saving...' : 'Save Changes'}
                 </button>
             </div>
         </form>
