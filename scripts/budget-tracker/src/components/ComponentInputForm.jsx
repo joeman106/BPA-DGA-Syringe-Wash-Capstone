@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import '../styling/ComponentInputForm.css'
 import { componentTemplate } from '../data/componentTemplate.js'
 import { categories } from '../data/categories.js'
@@ -6,6 +6,10 @@ import { categories } from '../data/categories.js'
 function ComponentInputForm({onAddComponent}){
     //Initialize new component manifest entry state via useState and the component template
     //for initial values.
+    const [isSaving, setIsSaving] = useState(false);
+    const [saveError, setSaveError] = useState('');
+    const savingRef = useRef(false);
+
     const [manifestEntry, setManifestEntry] = useState(
         () => ({ ...componentTemplate})
     )
@@ -34,30 +38,47 @@ function ComponentInputForm({onAddComponent}){
 
     //Add entry to the manifest using the onAdd handler from App, update unit price to cents,
     //create a unique ID for the component using the randomUUID function
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
+        if (savingRef.current) return;
+        setSaveError('');
         
-        const componentPriceCents = Math.round(Number(priceInputDollars * 100));
-
+        setNotification('');
+        const name = manifestEntry.name.trim();
+        const quantity = Number(manifestEntry.quantity);
+        const price = Number(priceInputDollars);
+        if (!name || !Number.isInteger(quantity) || quantity < 1 ||
+            !priceInputDollars.trim() || !Number.isFinite(price) || price <= 0 ||
+            !categories.some(cat => cat.id === manifestEntry.category) ||
+            !['planned', 'purchased'].includes(manifestEntry.status)) {
+            setSaveError('Enter valid component information and a price of at least $0.01.');
+            return;
+        }
+        const componentPriceCents = Math.round(price * 100);
         const newComponent = {
             ...manifestEntry,
             id: crypto.randomUUID(),
-            name: manifestEntry.name.trim(), 
-            estUnitPriceCents: 
-                manifestEntry.status === "planned" ? componentPriceCents : 0,
-            actUnitPriceCents:
-                manifestEntry.status === "purchased" ? componentPriceCents : 0
+            name,
+            quantity,
+            componentDocURL: (manifestEntry.componentDocURL ?? '').trim(),
+            estUnitPriceCents: manifestEntry.status === 'planned' ? componentPriceCents : null,
+            actUnitPriceCents: manifestEntry.status === 'purchased' ? componentPriceCents : null
         };
 
-        onAddComponent(newComponent)
-
-        //Indicate component added to manifest
-        setNotification(
-            `${newComponent.name} added to manifest.`
-        );
-        
-        setManifestEntry({...componentTemplate});
-        setPriceInputDollars("");
+        savingRef.current = true;
+        setIsSaving(true);
+        try {
+            const saved = await onAddComponent(newComponent);
+            if (!saved?.id) throw new Error('Save confirmation was not received. Check the manifest before retrying.');
+            setNotification(`${saved.name} added to manifest.`);
+            setManifestEntry({ ...componentTemplate });
+            setPriceInputDollars('');
+        } catch (error) {
+            setSaveError(error.message ?? 'Could not save component. Your input has been kept.');
+        } finally {
+            savingRef.current = false;
+            setIsSaving(false);
+        }
     };
 
     //Clear notification after set ms
@@ -72,7 +93,8 @@ function ComponentInputForm({onAddComponent}){
     }, [notification]);
 
     return(
-        <form className="component-input-form" onSubmit={handleSubmit}>
+        <form className="component-input-form" onSubmit={handleSubmit} aria-busy={isSaving}>
+            {saveError && <p role="alert">{saveError}</p>}
 
             {notification && (
                 <div className="success-toast" role="status">
@@ -83,7 +105,7 @@ function ComponentInputForm({onAddComponent}){
                         <span>{notification}</span>
                     </div>
 
-                    <button
+                    <button disabled={isSaving}
                         type="button"
                         className="toast-close"
                         aria-label="Dismiss notification"
@@ -97,7 +119,7 @@ function ComponentInputForm({onAddComponent}){
 
            <div className='form-field'>
             <label htmlFor='component-name'>Component Name </label>
-            <input
+            <input disabled={isSaving}
                 id="component-name"
                 name="name"
                 type="text"
@@ -110,7 +132,7 @@ function ComponentInputForm({onAddComponent}){
 
            <div className='form-field'>
                 <label htmlFor='component-status'>Planned or Actual Purchase? </label>
-                <select
+                <select disabled={isSaving}
                     id="component-status" 
                     name="status"
                     value={manifestEntry.status}
@@ -124,7 +146,7 @@ function ComponentInputForm({onAddComponent}){
 
            <div className='form-field'>
                 <label htmlFor='component-category'>Component Category? </label>
-                <select
+                <select disabled={isSaving}
                     id="component-category"
                     name="category"
                     value={manifestEntry.category}
@@ -142,7 +164,7 @@ function ComponentInputForm({onAddComponent}){
 
             <div className='form-field'>
                 <label htmlFor='component-quantity'>Planned/Actual Purchase Quantity </label>
-                <input
+                <input disabled={isSaving}
                     id="component-quantity"
                     name="quantity"
                     type="number"
@@ -161,10 +183,10 @@ function ComponentInputForm({onAddComponent}){
                         : "Actual Unit Price ($)"}
                 </label>
 
-                <input
+                <input disabled={isSaving}
                     id="component-price"
                     type="number"
-                    min="0"
+                    min="0.01"
                     step="0.01"
                     value={priceInputDollars}
                     onChange={(e) => setPriceInputDollars(e.target.value)}
@@ -174,7 +196,7 @@ function ComponentInputForm({onAddComponent}){
 
             <div className='form-field'>
                 <label htmlFor='component-url'>URL/Link to Component Docs (If Available) </label>
-                <input
+                <input disabled={isSaving}
                     id="component-url"
                     name="componentDocURL"
                     type="text"
@@ -184,8 +206,8 @@ function ComponentInputForm({onAddComponent}){
            </div>
 
            <div className = "form-actions">
-                <button type ="submit" className = "form-submit-button">
-                    Add Component
+                <button disabled={isSaving} type ="submit" className = "form-submit-button">
+                    {isSaving ? 'Saving...' : 'Add Component'}
                 </button>
            </div>
         </form>

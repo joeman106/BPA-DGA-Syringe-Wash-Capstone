@@ -25,8 +25,8 @@ function ManifestPage({
     }
 
     // Update the selected component w/user inputted changes and close the editing modal
-    const saveHandler = (updatedComponent) => {
-        onComponentUpdate(updatedComponent);
+    const saveHandler = async (updatedComponent) => {
+        await onComponentUpdate(updatedComponent);
         setEditingComponentId(null);
     };
 
