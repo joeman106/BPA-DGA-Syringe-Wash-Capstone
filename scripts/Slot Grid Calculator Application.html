@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slot Grid Calculator</title>
+<style>
+:root{--bg:#fafaf8;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--bd:#d9d9d2;--acc:#1f6f5c;--slot:#cfe6df;--wall:#1f6f5c;--bad:#b3261e;--rem:#f3b4ae;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171716;--fg:#ececE8;--mut:#9a9a93;--card:#222220;--bd:#3a3a36;--acc:#5fc2a8;--slot:#2d4a42;--wall:#5fc2a8;--bad:#f2867f;--rem:#8a3b36;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171716;--fg:#ececE8;--mut:#9a9a93;--card:#222220;--bd:#3a3a36;--acc:#5fc2a8;--slot:#2d4a42;--wall:#5fc2a8;--bad:#f2867f;--rem:#8a3b36;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:800px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:1.3rem;margin:0 0 4px}h2{font-size:1rem;margin:0 0 8px}p.sub{color:var(--mut);margin:0 0 16px;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin-bottom:14px}
+.inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+label{font-size:.8rem;color:var(--mut);display:block}
+input{width:100%;box-sizing:border-box;font-size:1rem;padding:8px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--fg)}
+.big{font-size:2rem;font-weight:700;color:var(--acc)}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{color:var(--mut);font-weight:600}.err{color:var(--bad)}.ok{color:var(--acc)}
+dl{margin:0;font-size:.88rem;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}dt{font-weight:700;font-family:ui-monospace,Menlo,monospace}dd{margin:0;color:var(--mut)}
+svg{width:100%;height:auto;display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+</style></head><body><main>
+<h1>Slot Grid Calculator</h1>
+<p class="sub">Per axis: N = floor((L − w)/(s_min + w)); margin m = L − N·s_min − (N+1)·w; s = s_min + m/N. Units: inches.</p>
+
+<div class="card"><h2>Rack inputs</h2><div class="inputs">
+<div><label for="W">W (x, outer)</label><input id="W" type="number" step="any" value="35.5"></div>
+<div><label for="D">D (y, outer)</label><input id="D" type="number" step="any" value="16.6"></div>
+<div><label for="s">s_min</label><input id="s" type="number" step="any" value="1.2535"></div>
+<div><label for="w">w (wall)</label><input id="w" type="number" step="any" value="0.125"></div>
+</div></div>
+
+<div class="card"><h2>Top-rack cutout (centered along W, attached to top)</h2><div class="inputs">
+<div><label for="cw">Cutout width (x)</label><input id="cw" type="number" step="any" value="1.375"></div>
+<div><label for="cd">Cutout depth (y)</label><input id="cd" type="number" step="any" value="11.5625"></div>
+</div></div>
+
+<div class="card"><h2>Variables</h2><dl>
+<dt>W, D</dt><dd>Outer width (x) and depth (y) of the rack.</dd>
+<dt>L</dt><dd>Generic outer length of one axis (W for x, D for y).</dd>
+<dt>s_min</dt><dd>Smallest allowed inner slot dimension.</dd>
+<dt>w</dt><dd>Wall thickness (between slots and around the perimeter).</dd>
+<dt>N_est</dt><dd>Estimated slot count along an axis if every slot were exactly s_min.</dd>
+<dt>m</dt><dd>Leftover (margin) space along an axis at N_est and s_min, total across both ends.</dd>
+<dt>s_x, s_y</dt><dd>Real inner slot dimensions after the margin is spread equally over the slots.</dd>
+<dt>N_x, N_y</dt><dd>Final slot counts along x and y (integers).</dd>
+<dt>N_tot</dt><dd>N_x × N_y, the total slots in the bottom rack.</dd>
+<dt>s − s_min</dt><dd>How much each slot grew beyond the minimum.</dd>
+<dt>N+1 walls</dt><dd>Number of walls along an axis: one between each pair of slots plus one at each end.</dd>
+<dt>Cutout</dt><dd>Rectangle removed from the top rack; any slot overlapping it is deleted.</dd>
+</dl></div>
+
+<div class="card"><div style="color:var(--mut);font-size:.85rem">Bottom rack: N_tot = N_x × N_y</div><div class="big" id="tot">–</div><div id="msg"></div></div>
+<div class="card tbl"><table id="t"></table></div>
+
+<div class="card"><h2>Bottom rack (top view)</h2><svg id="svg" xmlns="http://www.w3.org/2000/svg" aria-label="Bottom rack top view"></svg></div>
+
+<div class="card"><div style="color:var(--mut);font-size:.85rem">Top rack: slots remaining</div><div class="big" id="tot2">–</div><div id="msg2" style="color:var(--mut);font-size:.9rem"></div></div>
+<div class="card"><h2>Top rack with cutout</h2><svg id="svg2" xmlns="http://www.w3.org/2000/svg" aria-label="Top rack with cutout"></svg>
+<p class="sub" style="margin:8px 0 0">Red slots are removed because they intersect the cutout (dashed outline).</p></div>
+
+<script>
+const $=id=>document.getElementById(id);
+function axis(L,s,w){
+  const est=Math.floor((L-w)/(s+w)+1e-9);
+  if(est<1)return null;
+  const m=L-est*s-(est+1)*w, sr=s+m/est, nr=(L-w)/(sr+w);
+  return {est,m,sr,nr,N:Math.round(nr),d:sr-s};
+}
+const f=(v,n=4)=>v.toFixed(n);
+function calc(){
+  const W=+$('W').value,D=+$('D').value,s=+$('s').value,w=+$('w').value,cw=+$('cw').value,cd=+$('cd').value;
+  const msg=$('msg'),t=$('t'),svg=$('svg'),svg2=$('svg2');
+  const clear=m=>{$('tot').textContent='–';$('tot2').textContent='–';$('msg2').textContent='';t.innerHTML='';svg.innerHTML='';svg2.innerHTML='';msg.innerHTML=m};
+  if(!(W>0&&D>0&&s>0&&w>0)){clear('<span class="err">Enter positive values.</span>');return}
+  const x=axis(W,s,w),y=axis(D,s,w);
+  if(!x||!y){clear('<span class="err">Not even one slot fits in one direction.</span>');return}
+  const Ntot=x.N*y.N;
+  $('tot').textContent=Ntot+'  ('+x.N+' × '+y.N+')';
+  const chk=Math.abs(x.nr-x.N)<1e-6&&Math.abs(y.nr-y.N)<1e-6;
+  const warn=w<0.125-1e-9?' <span class="err">w is below your 1/8" minimum.</span>':'';
+  msg.innerHTML=(chk?'<span class="ok">Sanity check passed: recalculated N values are integers.</span>':'<span class="err">Sanity check failed.</span>')+warn;
+  const row=(a,b,c)=>`<tr><td>${a}</td><td>${b}</td><td>${c}</td></tr>`;
+  const sx=x.N*x.sr, wx=(x.N+1)*w, sy=y.N*y.sr, wy=(y.N+1)*w;
+  const ok=(a,b)=>Math.abs(a-b)<1e-6?'<span class="ok">✓</span>':'<span class="err">✗</span>';
+  t.innerHTML='<tr><th></th><th>x (W)</th><th>y (D)</th></tr>'+
+   row('Estimated N',x.est,y.est)+
+   row('Margin m (total, in)',f(x.m),f(y.m))+
+   row('Real s (in)',f(x.sr),f(y.sr))+
+   row('Recalculated N',f(x.nr,6),f(y.nr,6))+
+   row('Final N',x.N,y.N)+
+   row('s − s_min (in)',f(x.d),f(y.d))+
+   row('Slot space: N × s',`${x.N} × ${f(x.sr)} = ${f(sx)}`,`${y.N} × ${f(y.sr)} = ${f(sy)}`)+
+   row('Wall space: (N+1) × w',`${x.N+1} × ${f(w)} = ${f(wx)}`,`${y.N+1} × ${f(w)} = ${f(wy)}`)+
+   row('Sum = outer length',`${f(sx+wx)} vs W ${f(W)} ${ok(sx+wx,W)}`,`${f(sy+wy)} vs D ${f(D)} ${ok(sy+wy,D)}`);
+
+  // geometry
+  const x0=i=>w+i*(x.sr+w), y0=j=>w+j*(y.sr+w);
+  const nx0=(W-cw)/2, nx1=(W+cw)/2, ny1=cd, e=1e-9;
+  let slots='',slots2='',removed=0;
+  for(let i=0;i<x.N;i++)for(let j=0;j<y.N;j++){
+    const a=x0(i),b=y0(j);
+    const r=`x="${a}" y="${b}" width="${x.sr}" height="${y.sr}"`;
+    slots+=`<rect ${r} fill="var(--slot)"/>`;
+    const hit=cw>0&&cd>0&&a<nx1-e&&a+x.sr>nx0+e&&b<ny1-e;
+    if(hit){removed++;slots2+=`<rect ${r} fill="var(--rem)"/>`}
+    else slots2+=`<rect ${r} fill="var(--slot)"/>`;
+  }
+  const vb=`0 0 ${W} ${D}`;
+  svg.setAttribute('viewBox',vb);
+  svg.innerHTML=`<rect width="${W}" height="${D}" fill="var(--wall)"/>`+slots;
+  svg2.setAttribute('viewBox',vb);
+  const cut=(cw>0&&cd>0)?`<rect x="${nx0}" y="0" width="${cw}" height="${Math.min(cd,D)}" fill="var(--card)" stroke="var(--bad)" stroke-width="${W/400}" stroke-dasharray="${W/100} ${W/200}"/>`:'';
+  svg2.innerHTML=`<rect width="${W}" height="${D}" fill="var(--wall)"/>`+slots2+cut;
+  $('tot2').textContent=(Ntot-removed)+'  of '+Ntot;
+  $('msg2').textContent=`${removed} slots removed (cutout x: ${f(nx0)}–${f(nx1)} in, y: 0–${f(cd)} in).`;
+}
+['W','D','s','w','cw','cd'].forEach(i=>$(i).addEventListener('input',calc));calc();
+</script></main></body></html>
