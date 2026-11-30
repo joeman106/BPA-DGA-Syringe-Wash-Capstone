@@ -15,6 +15,9 @@ jobs:
       - uses: actions/checkout@v4
       - run: npm ci && npm run build
         working-directory: scripts/budget-tracker
+        env:
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.VITE_SUPABASE_PUBLISHABLE_KEY }}
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           entryPoint: scripts/budget-tracker
