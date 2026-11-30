@@ -49,3 +49,53 @@
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
+
+
+/* Actions cell */
+.manifest-actions {
+    white-space: nowrap;
+}
+
+/* Shared button styling */
+.edit-component-button,
+.delete-component-button {
+    padding: 6px 12px;
+    border-radius: 5px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.1s ease,
+                border-color 0.2s ease;
+}
+
+/* Edit button */
+.edit-component-button {
+    background-color: #30263e;
+    color: #c69af9;
+    border: 1px solid #49365c;
+    margin-right: 8px;
+}
+
+.edit-component-button:hover {
+    background-color: #49365c;
+    border-color: #9365c4;
+}
+
+/* Delete button */
+.delete-component-button {
+    background-color: #382429;
+    color: #ed9999;
+    border: 1px solid #59343b;
+}
+
+.delete-component-button:hover {
+    background-color: #542c35;
+    border-color: #bd6262;
+}
+
+/* Click feedback */
+.edit-component-button:active,
+.delete-component-button:active {
+    transform: scale(0.95);
+}
