@@ -19,6 +19,7 @@ function ManifestTable({
                     <th>Unit Price</th>
                     <th>Total Price</th>
                     <th>Docs</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
 
