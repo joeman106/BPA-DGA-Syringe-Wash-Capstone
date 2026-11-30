@@ -154,11 +154,11 @@ export default function Dashboard({
           <svg className="icon" role="presentation" aria-hidden="true">
             <use href="/icons.svg#social-icon"></use>
           </svg>
-          <h2>Social links here</h2>
-          <p>Github/discord/canvas?</p>
+          <h2>View the Repository</h2>
+          <p>Quick access to source code, requirements, drawings, and docs</p>
           <ul>
             <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
+              <a href="https://github.com/joeman106/BPA-DGA-Syringe-Wash-Capstone.git" target="_blank">
                 <svg
                   className="button-icon"
                   role="presentation"
@@ -167,30 +167,6 @@ export default function Dashboard({
                   <use href="/icons.svg#github-icon"></use>
                 </svg>
                 GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                Canvas?
               </a>
             </li>
           </ul>
