@@ -1,5 +1,6 @@
 import '../App.css'
 import '../styling/ComponentInputPage.css'
+import '../styling/ManifestPage.css'
 import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import ManifestTable from '../components/ManifestTable';
@@ -42,12 +43,22 @@ function ManifestPage({
             >
                 Return to Dashboard
             </button>
-            
-            <ManifestTable
-                manifest = {manifest}
-                onAdjustQuantity={onAdjustQuantity}
-                onEdit = {editingComponentHandler}
-            />
+
+            <div className="table-container">
+                <ManifestTable
+                    manifest = {manifest}
+                    onAdjustQuantity={onAdjustQuantity}
+                    onEdit = {editingComponentHandler}
+                />
+
+                <button
+                    type="button"
+                    className="manifest-input-button"
+                    onClick={() => navigate('/add-component')}
+                >
+                    Add New Component
+                </button>
+            </div>
 
             {editingComponent && (
                 <ComponentEditForm

@@ -110,14 +110,6 @@ export default function Dashboard({
             <button
               type="button"
               className="manifest-input-button"
-              onClick={() => navigate('/add-component')}
-            >
-              Add Component
-            </button>
-
-            <button
-              type="button"
-              className="manifest-input-button"
               onClick={() => navigate('/manifest-view')}
             >
             View or Update Manifest
